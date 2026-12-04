@@ -17,7 +17,7 @@
 .summary input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-5px;border:2px solid #fff;border-radius:50%;background:var(--r);box-shadow:0 1px 3px #7d6d6d}
 .summary input[type="range"]::-moz-range-thumb{width:15px;height:15px;border:2px solid #fff;border-radius:50%;background:var(--r)}
 .calendar-preview-locked{position:relative;overflow:hidden}.calendar-preview-locked .calendar-head h3{width:100%;text-align:center;color:#bcb3bf}.calendar-preview-locked .day{min-height:54px;background:#16121a;border-color:#302b33;color:#817a83;opacity:.64}.calendar-preview-locked .day.preview-hatched{background:repeating-linear-gradient(135deg,#211b24 0 7px,#18131b 7px 14px)}.preview-message{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92%,360px);padding:16px 20px;background:rgba(19,12,23,.94);border:1px solid var(--g);border-radius:6px;color:var(--c);font-weight:800;text-align:center;box-shadow:0 6px 26px rgba(0,0,0,.5)}
-.day.soldout{background:#c8243b!important;border-color:#c8243b!important;color:#fff!important;opacity:1!important}.day.soldout .day-number{color:#fff}.day.soldout .soldout-pill{background:transparent;padding:0;color:#fff;font-size:.7rem}.booking-includes{margin-top:28px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.booking-includes h2{margin:0 0 12px;color:var(--g)}.booking-includes ul{margin:0;padding-left:22px;display:grid;gap:5px}.booking-includes p{margin:16px 0 0}.booking-includes strong{color:var(--g)}.payment-schedule h3{margin:0 0 10px}.payment-schedule ol,.payment-schedule ul{padding-left:20px;margin:8px 0}.payment-schedule li{margin-bottom:5px}.payment-schedule p{margin:12px 0}</style>
+.day.soldout{background:#c8243b!important;border-color:#c8243b!important;color:#fff!important;opacity:1!important}.day.soldout .day-number{color:#fff}.day.soldout .soldout-pill{background:transparent;padding:0;color:#fff;font-size:.7rem}.booking-includes{margin-top:28px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.booking-includes h2{margin:0 0 12px;color:var(--g)}.booking-includes ul{margin:0;padding-left:22px;display:grid;gap:5px}.booking-includes p{margin:16px 0 0}.booking-includes strong{color:var(--g)}.payment-schedule h3{margin:0 0 10px}.payment-schedule ol,.payment-schedule ul{padding-left:20px;margin:8px 0}.payment-schedule li{margin-bottom:5px}.payment-schedule p{margin:12px 0}.booking-includes{background:linear-gradient(135deg,#b30c24,#85071a);border:2px solid #ffdb49;padding:clamp(20px,4vw,40px);color:#fff5e8;box-shadow:0 8px 32px #0005}.booking-includes h2{font:900 clamp(1.8rem,4vw,3.4rem)/1 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.025em;color:#ffdf49;margin-bottom:20px}.booking-includes ul{list-style:none;padding:0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.booking-includes li{position:relative;padding:10px 12px 10px 35px;background:#41001040;border-radius:5px;font-size:1.05rem}.booking-includes li:before{content:"✓";position:absolute;left:12px;color:#ffdf49;font-weight:900}.booking-includes li strong{color:#ffdf49}.booking-includes p{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:700;margin-top:22px}.booking-includes .review-banner{display:inline-block;background:#ffdf49;color:#780b19;padding:5px 10px;border-radius:4px;text-transform:uppercase;font-weight:900;line-height:1.4}.review-banner span{letter-spacing:2px;white-space:nowrap}@media(max-width:650px){.booking-includes ul{grid-template-columns:1fr}.booking-includes .review-banner{margin:4px 0}}</style>
 <script src="meta-tracking.js?v=20261019-simple" defer></script>
 </head>
 <body>
@@ -25,15 +25,15 @@
 <main>
 <section class="hero"><div><h1>Get more info, start booking, or join your group</h1><p>Not ready to choose a date? Ask us anything about the experience and get a personal answer.</p><a class="hero-email" href="mailto:house@houseofdeceit.com?subject=House%20of%20Deceit%20enquiry">EMAIL HOUSE@HOUSEOFDECEIT.COM</a></div></section>
 <section class="wrap booking-includes" aria-labelledby="booking-includes-title">
-<h2 id="booking-includes-title">Your booking includes:</h2>
+<h2 id="booking-includes-title">Booking includes:</h2>
 <ul>
-<li>Two nights' accommodation for just your friends in Whitstable</li>
-<li>Access to the hot tub</li>
-<li>Welcome pizzas on the first night</li>
-<li>An immersive weekend of subterfuge and chaos</li>
-<li>Treasure hunt, games, and interactive leaderboards that fuel suspicion</li>
+<li><strong>Two nights' accommodation</strong> for all your friends in Whitstable</li>
+<li>Access to our <strong>hot tub</strong></li>
+<li><strong>Welcome pizzas</strong> on the first night</li>
+<li>An immersive weekend of <strong>subterfuge and chaos</strong></li>
+<li><strong>Treasure hunt, games, and interactive leaderboards</strong> that fuel suspicion</li>
 </ul>
-<p>This is an unforgettable party weekend with <strong>100% 5-star reviews</strong> that pumps your adrenaline until the big finale on night 2...</p>
+<p>This is an unforgettable party weekend with <strong class="review-banner"><span aria-hidden="true">★★★★★</span> 100% 5-star reviews</strong> that pumps your adrenaline until the big finale on night 2...</p>
 </section>
 <section class="booking wrap">
 <div>
@@ -84,6 +84,7 @@
 <div class="summary-line total"><strong>Total group price</strong><span id="sum-total">—</span></div>
 <div class="small payment-schedule">
 <h3>Prices &amp; Booking Terms</h3>
+<p><strong>£166 per person</strong></p>
 <ol>
 <li>Secure your booking with a £500 non-refundable deposit*.</li>
 <li>Pay the remaining balance in advance of arrival:</li>
