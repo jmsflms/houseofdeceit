@@ -20,7 +20,7 @@ async function readBoard(){
  return {players:parsed.filter(p=>p&&typeof p.name==="string").map(p=>({name:p.name.slice(0,80),score:Number(p.score)||0})),updated:data.updated_at};
 }
 const list=document.getElementById("entries"),status=document.getElementById("status"),save=document.getElementById("save");
-for(let i=0;i<15;i++){const row=document.createElement("div");row.className="row";const num=document.createElement("span");num.textContent=(i+1)+".";const name=document.createElement("input");name.placeholder="Player name";name.maxLength=80;name.dataset.kind="name";const score=document.createElement("input");score.type="number";score.step="any";score.value="0";score.dataset.kind="score";row.append(num,name,score);list.append(row);}
+for(let i=0;i<20;i++){const row=document.createElement("div");row.className="row";const num=document.createElement("span");num.textContent=(i+1)+".";const name=document.createElement("input");name.placeholder="Player name";name.maxLength=80;name.dataset.kind="name";const score=document.createElement("input");score.type="number";score.step="any";score.value="0";score.dataset.kind="score";row.append(num,name,score);list.append(row);}
 const names=[...document.querySelectorAll('[data-kind="name"]')],scores=[...document.querySelectorAll('[data-kind="score"]')];
 let dirty=false;[...names,...scores].forEach(el=>el.addEventListener("input",()=>{dirty=true;status.textContent="Unsaved changes";}));
 async function load(){
