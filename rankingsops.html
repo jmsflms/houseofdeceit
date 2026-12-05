@@ -11,6 +11,7 @@ const URL="https://hhyfixoxwxmzncosmcqo.supabase.co";
 const KEY="sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce";
 const db=createClient(URL,KEY);
 const ROW="rankings";
+const INITIAL_NAMES=["Carly","Tania","Sian","Denise","Lynne","Alice","Hayley","Jane"];
 async function readBoard(){
  const {data,error}=await db.from("countdowns").select("label,updated_at").eq("id",ROW).maybeSingle();
  if(error)throw error;
@@ -25,7 +26,7 @@ const names=[...document.querySelectorAll('[data-kind="name"]')],scores=[...docu
 let dirty=false;[...names,...scores].forEach(el=>el.addEventListener("input",()=>{dirty=true;status.textContent="Unsaved changes";}));
 async function load(){
  if(dirty&&!confirm("Discard unsaved changes and load saved scores?"))return;
- try{const {players}=await readBoard();names.forEach((el,i)=>{el.value=players[i]?.name||"";scores[i].value=players[i]?.score??0;});dirty=false;status.textContent="Current scores loaded.";}catch(e){status.textContent="Load failed: "+e.message;}
+ try{let {players}=await readBoard();if(!players.length){players=INITIAL_NAMES.map(name=>({name,score:0}));names.forEach((el,i)=>{el.value=players[i]?.name||"";scores[i].value=0;});dirty=true;status.textContent="Names prefilled. Press Save / Update to publish.";return;}names.forEach((el,i)=>{el.value=players[i]?.name||"";scores[i].value=players[i]?.score??0;});dirty=false;status.textContent="Current scores loaded.";}catch(e){status.textContent="Load failed: "+e.message;}
 }
 async function saveBoard(){
  save.disabled=true;status.textContent="Saving…";
