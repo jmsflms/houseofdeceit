@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>House of Deceit Leader Board</title>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:24px;background:#000;color:white;font-family:Arial,sans-serif}.wrap{max-width:900px;margin:auto}h1{font-size:clamp(26px,5vw,44px)}.leader-row{display:grid;grid-template-columns:65px 1fr 100px;gap:12px;align-items:center;background:#151515;border-radius:8px;margin:10px 0;padding:16px;font-size:clamp(18px,3vw,27px)}.leader-row.top{background:#b90000;font-weight:bold}.score{text-align:right}#status{font-size:13px;color:#aaa;margin-top:20px}.empty{color:#aaa;padding:16px 0}
-</style></head><body><main class="wrap"><h1>House of Deceit Leader Board</h1><h2>Leaderboard</h2><div id="leaderboard"></div><p id="status" aria-live="polite">Connecting…</p></main>
+ .leaderboard-logo{height:142px;display:flex;align-items:center;justify-content:center;margin:0 0 12px}.leaderboard-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+</style></head><body><main class="wrap"><div class="leaderboard-logo"><img src="assets/logos/eyesslim.gif" alt="House of Deceit"></div><div id="leaderboard"></div><p id="status" aria-live="polite">Connecting…</p></main>
 <script type="module">import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
 const URL="https://hhyfixoxwxmzncosmcqo.supabase.co";
 const KEY="sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce";
