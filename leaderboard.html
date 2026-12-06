@@ -29,7 +29,7 @@ async function refresh(){
  last=signature;board.replaceChildren();
  players.sort((a,b)=>b.score-a.score);
  if(!players.length){const e=document.createElement("p");e.className="empty";e.textContent="No scores yet.";board.append(e);}
- players.forEach((p,i)=>{let row=document.createElement("div");row.className="leader-row"+(i===0?" top":"");
+ players.forEach((p,i)=>{let row=document.createElement("div");row.className="leader-row"+(i===0||i===players.length-1?" top":"");
  for(const [cls,t] of [["rank","#"+(i+1)],["name",p.name],["score",String(p.score)]]){const d=document.createElement("div");d.className=cls;d.textContent=t;row.append(d);}board.append(row);});
  }
  status.textContent=updated?"Live · Last saved "+new Date(updated).toLocaleTimeString():"Live · Awaiting results";
