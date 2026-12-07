@@ -455,7 +455,7 @@
         </div>
         <div class="pill codePill" aria-label="Progress">
           <div class="label">CODE</div>
-          <div class="value" id="code">0 / 6</div>
+          <div class="value" id="code">…</div>
         </div>
       </div>
 
@@ -503,17 +503,17 @@
 
   <div class="soundBadge" id="soundBadge">TAP TO ENABLE SOUND</div>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Code: 3598">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Safe open">
     <div class="modalCard">
       <h1>THE SAFE IS OPEN</h1>
-      <div class="codeReveal">CODE: 3598</div>
+      <div class="codeReveal"></div>
       <div class="time" id="unlockTime">TIME: 00:00</div>
       <div class="hint">Press START AGAIN to play again.</div>
     </div>
   </div>
 
 <script>
-const CANONICAL_QUESTIONS = [
+let CANONICAL_QUESTIONS = [
   { prompt: "Inside ‘Scoops’, what summer drink is top of chalkboard?", correct: "Tropical Cooler", answers: ["Tropical Cooler","Rum Delight","Warm Cockle Choc","Strawberry Shortcake","Orange Sunrise","Iced Matcha","Iced Coffee","Iced Tea","Raspberry Cooler","Pineapple Cooler"] },
   { prompt: "Next to Scoops, how many Buddhas in Gift Shop Window?", correct: "3", answers: ["1","2","3","4","5","6","7","8","0"] },
   { prompt: "How many tennis courts are there?", correct: "4", answers: ["1","2","3","4","5","6","7","8","9","10"] },
@@ -525,7 +525,8 @@ const CANONICAL_QUESTIONS = [
   { prompt: "I played piano at Tankerton Arms (vid as proof)", correct: "Yes", answers: ["Yes","No"] }
 ];
 
-(() => {
+let FINAL_CODE = "3598";
+(async () => {
   const SEGMENTS = 10;
   const STEP_DEG = 360 / SEGMENTS;
   const CENTER_OFFSET_DEG = STEP_DEG / 2;
@@ -634,7 +635,7 @@ const CANONICAL_QUESTIONS = [
   }
 
   function handleLock(){
-    if (unlocked) return;
+    if (unlocked || !DISPLAY.length) return;
     ensureAudioRunning();
     if (navigator.vibrate) navigator.vibrate([60, 40, 110]);
     playLockSound();
@@ -1071,6 +1072,10 @@ const CANONICAL_QUESTIONS = [
     lockBtn.style.opacity = unlocked ? 0.6 : 1;
   }
 
+  lockBtn.disabled = true; resetBtn.disabled = true;
+  try { const response = await fetch("https://hhyfixoxwxmzncosmcqo.supabase.co/rest/v1/hod_hunt?id=eq.main&select=payload", {headers:{apikey:"sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce"},cache:"no-store",signal:AbortSignal.timeout(5000)}); if(!response.ok)throw Error("Hunt unavailable"); const data=await response.json(); const cfg=data[0]?.payload; if(cfg && typeof cfg.code==="string" && cfg.code.trim() && Array.isArray(cfg.questions) && cfg.questions.length && cfg.questions.every(q=>typeof q.prompt==="string" && Array.isArray(q.answers) && q.answers.length>=2 && q.answers.length<=10 && q.answers.includes(q.correct))){CANONICAL_QUESTIONS=cfg.questions;FINAL_CODE=cfg.code;} } catch(e){console.warn("Using original hunt configuration",e);}
+  modal.querySelector(".codeReveal").textContent="CODE: "+FINAL_CODE;modal.setAttribute("aria-label","Code: "+FINAL_CODE);
+  resetBtn.disabled=false;
   buildDisplayData();
   buildFixedDialOnce();
   ensureAudioRunning();
