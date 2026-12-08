@@ -1,0 +1,6 @@
+:root{--game-black:#000;--game-red:#ff3250;--game-yellow:#ffe359;--game-cyan:#61dcf2}
+.game-nav{position:relative;z-index:50;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px max(12px,2vw);background:#000;font:800 clamp(12px,1.35vw,17px)/1.2 Arial,sans-serif}
+.game-nav a{display:inline-flex;justify-content:center;align-items:center;min-height:38px;padding:8px 15px;border:1px solid #454247;border-radius:999px;color:#f6edf1;text-decoration:none;background:#171217;letter-spacing:.045em;white-space:nowrap}
+.game-nav a:hover,.game-nav a:focus-visible{border-color:var(--game-cyan);color:#fff;box-shadow:0 0 16px #49b9d54d;outline:none}
+.game-nav a[aria-current="page"]{border-color:var(--game-red);background:#470a19;color:#fff}
+@media(max-width:640px){.game-nav{gap:5px;padding:8px 5px}.game-nav a{font-size:11px;padding:7px 9px;min-height:34px}}

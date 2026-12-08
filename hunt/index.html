@@ -7,6 +7,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>House of Deceit — Treasure Hunt</title>
+  <meta property="og:type" content="website"><meta property="og:title" content="Treasure Hunt | House of Deceit"><meta property="og:description" content="Follow the clues and crack the code."><meta property="og:url" content="https://www.houseofdeceit.com/hunt/"><meta property="og:image" content="https://www.houseofdeceit.com/assets/previews/treasure-hunt.jpg"><meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/gameplay.css">
   
   <style>
     :root{
@@ -60,11 +62,12 @@
         var(--blue);
     }
 
+    .game-nav{position:fixed;top:0;left:0;right:0;z-index:1001}
     .app{
       width: min(860px, 100%);
       height: 100%;
       padding: clamp(12px, 2.2vh, 22px);
-      padding-top: max(clamp(12px, 2.2vh, 22px), env(safe-area-inset-top));
+      padding-top: max(70px, env(safe-area-inset-top));
       padding-bottom: max(clamp(12px, 2.2vh, 22px), env(safe-area-inset-bottom));
       display:flex;
       flex-direction: column;
@@ -187,7 +190,7 @@
     }
 
     .dial{
-      width: min(640px, 92vw);
+      width: min(640px, 92vw, 52vh);
       aspect-ratio: 1/1;
       position: relative;
       border-radius: 999px;
@@ -428,7 +431,7 @@
     }
 
     @media (max-width: 420px){
-      .app{ padding-left:10px; padding-right:10px; }
+      .app{ padding-left:10px; padding-right:10px; padding-top:92px; }
       .brand{ min-height: 38px; }
       .brand img{ width:94%; max-height:42px; }
       .topbar{ gap:8px; }
@@ -442,6 +445,7 @@
   </style>
 </head>
 <body class="state-red">
+  <nav class="game-nav" aria-label="Game pages"><a href="/countdown/">Countdown</a><a href="/games/">Game rules</a><a href="/leaderboard.html">Leaderboard</a><a href="/hunt/" aria-current="page">Treasure hunt</a></nav>
   <div class="app">
     <div class="brand">
       <img src="../assets/logos/logo.png" alt="House of Deceit" />
