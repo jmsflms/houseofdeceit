@@ -8,6 +8,7 @@
 /* Wide landscape displays: keep navigation away from TV browser chrome. */
 @media (min-width: 900px) and (orientation: landscape) {
   body:has(> .game-nav) { box-sizing: border-box; padding-right: 180px; }
+  body:has(> .game-nav + .page) { padding-right: 0; }
   body > .game-nav {
     position: fixed; top: 50%; bottom: auto; left: auto; right: 12px;
     transform: translateY(-50%); width: 156px; box-sizing: border-box;
@@ -17,4 +18,8 @@
   body > .game-nav a { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 6px; font-size: 14px; }
   body:has(> .game-nav) > .app { padding-top: clamp(12px, 2.2vh, 22px); }
   body:has(> .game-nav) > .page .eyes-window { max-width: 100%; }
+}
+
+@media (min-width: 421px) and (max-width: 899px) {
+  body > .game-nav + .app { padding-top: 92px; }
 }
