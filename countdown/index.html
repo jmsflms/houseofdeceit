@@ -118,13 +118,15 @@
     border-color: rgba(255,42,42,0.7);
   }
   /* Crop the square GIF with CSS, keeping every animation frame intact. */
-  .page{height:calc(100dvh - 60px);min-height:420px;padding:0 12px 38px;justify-content:center;overflow:hidden}
+  body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .game-nav{flex:none}
+  .page{flex:1;height:auto;min-height:0;padding:0 12px 38px;justify-content:center;overflow:hidden}
   .eyes-window{width:min(72vw,820px);height:clamp(130px,27vh,270px);overflow:hidden;flex:none;position:relative}
-  #logo{position:absolute;width:100%;max-width:none;left:0;top:50%;transform:translateY(-50%);margin:0}
+  #logo{position:absolute;width:100%;max-width:none;left:0;top:50%;transform:translateY(-50%);margin:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
   .timerBlock{margin-top:-8px;max-width:100%}
   #label{font-size:clamp(22px,3.7vw,60px);margin:0 0 12px}
   #timer{font-size:clamp(36px,8vw,120px)}
-  @media(max-width:600px){.page{min-height:450px}.eyes-window{width:min(94vw,560px);height:clamp(120px,22vh,210px)}.timerBlock{margin-top:-12px}#timer{font-size:clamp(34px,10vw,70px)}}
+  @media(max-width:600px){body{height:auto;min-height:100dvh;overflow:auto}.page{min-height:450px}.eyes-window{width:min(94vw,560px);height:clamp(120px,22vh,210px)}.timerBlock{margin-top:-12px}#timer{font-size:clamp(34px,10vw,70px)}}
 </style>
 <link rel="stylesheet" href="/assets/gameplay.css">
 </head>
