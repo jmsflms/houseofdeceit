@@ -4,3 +4,17 @@
 .game-nav a:hover,.game-nav a:focus-visible{border-color:var(--game-cyan);color:#fff;box-shadow:0 0 16px #49b9d54d;outline:none}
 .game-nav a[aria-current="page"]{border-color:var(--game-red);background:#470a19;color:#fff}
 @media(max-width:640px){.game-nav{gap:5px;padding:8px 5px}.game-nav a{font-size:11px;padding:7px 9px;min-height:34px}}
+
+/* Wide landscape displays: keep navigation away from TV browser chrome. */
+@media (min-width: 900px) and (orientation: landscape) {
+  body:has(> .game-nav) { box-sizing: border-box; padding-right: 180px; }
+  body > .game-nav {
+    position: fixed; top: 50%; bottom: auto; left: auto; right: 12px;
+    transform: translateY(-50%); width: 156px; box-sizing: border-box;
+    flex-direction: column; flex-wrap: nowrap; align-items: stretch;
+    gap: 9px; padding: 8px; background: transparent;
+  }
+  body > .game-nav a { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 6px; font-size: 14px; }
+  body:has(> .game-nav) > .app { padding-top: clamp(12px, 2.2vh, 22px); }
+  body:has(> .game-nav) > .page .eyes-window { max-width: 100%; }
+}
