@@ -35,7 +35,7 @@
     @media(max-width:650px){
       body{padding:20px 12px 40px}
       .inline,.duration,.actions{grid-template-columns:1fr}
-      input,select,button{min-height:58px;font-size:1rem}
+      input,select,button{min-height:58px;font-size:1rem;min-width:0;max-width:100%} input[type="datetime-local"]{display:block;-webkit-appearance:none;appearance:none}
     }
   </style>
 </head>
@@ -102,7 +102,8 @@
 
   const supabase=createClient(
     "https://hhyfixoxwxmzncosmcqo.supabase.co",
-    "sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce"
+    "sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce",
+    {auth:{storageKey:"hod-countdown-guest",persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}
   );
 
 // Each code has an independent row; the original countdown keeps "main".
@@ -213,7 +214,7 @@ function safeUrl(value){
     $("save").disabled=true;
     setStatus("Saving…");
     const {data:base,error:readError}=await supabase.from("countdowns").select("*").eq("id","main").maybeSingle();
-    if(readError || !base){$("save").disabled=false;setStatus(readError?.message || "Could not load the saved countdown.",false);return}
+    if(readError || !base){$("save").disabled=false;setStatus(readError?.message || "Could not find the saved countdown. Reload this page and try again.",false);return}
     let documentSettings;
     try{documentSettings=JSON.parse(base.label)}catch{}
     if(documentSettings?.version!==2) documentSettings={version:2,message:base.label || "",groups:{}};
