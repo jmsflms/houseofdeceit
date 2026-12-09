@@ -443,10 +443,10 @@
       .arrowSvg{ height: 46px; }
     }
   </style>
-<script>if(window.parent!==window && new URLSearchParams(location.search).get('tv')==='1'){document.documentElement.classList.add('tv-embed')}</script><style>html.tv-embed body>.game-nav{display:none!important}html.tv-embed body{padding:0!important}html.tv-embed body>.app{padding-top:clamp(12px,2.2vh,22px)!important}</style><style>@media(min-width:900px) and (orientation:landscape){html.tv-embed body{padding-right:0!important}}</style><style>.soundBadge{display:none!important} @media(orientation:landscape) and (max-height:650px){html.tv-embed body{overflow:auto}html.tv-embed .app{height:auto;min-height:100%;flex-shrink:0}}</style></head>
+<script>if(window.parent!==window && new URLSearchParams(location.search).get('tv')==='1'){document.documentElement.classList.add('tv-embed')}</script><style>html.tv-embed body>.game-nav{display:none!important}html.tv-embed body{padding:0!important}html.tv-embed body>.app{padding-top:clamp(12px,2.2vh,22px)!important}</style><style>@media(min-width:900px) and (orientation:landscape){html.tv-embed body{padding-right:0!important}}</style><style>.soundBadge{display:none!important} @media(orientation:landscape) and (max-height:650px){html.tv-embed body{overflow:auto}html.tv-embed .app{height:auto;min-height:100%;flex-shrink:0}}</style><style>#hunt-gate{position:fixed;inset:0;background:#000;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;padding:24px}#hunt-gate[hidden]{display:none}#hunt-gate img{width:min(65vw,320px);height:auto}#hunt-gate button{background:#a91835;border:2px solid #ff3250;color:#fff;font:bold clamp(24px,5vw,38px) Georgia,serif;padding:20px 48px;border-radius:12px;opacity:1;cursor:default}#hunt-gate p{color:#cabec5;text-align:center}</style></head>
 <body class="state-red">
   <nav class="game-nav" aria-label="Game pages"><a href="/countdown/">Countdown</a><a href="/games/">Game rules</a><a href="/leaderboard.html">Leaderboard</a><a href="/hunt/" aria-current="page">Treasure hunt</a><a href="/whispers/">Whisper</a><a href="/fallen/">The Fallen</a></nav>
-  <div class="app">
+  <div id="hunt-gate" role="status"><img src="/assets/logos/eyesslim.gif" alt="House of Deceit"><button type="button" disabled>LOCKED</button><p id="hunt-gate-status">Waiting for the host.</p></div><div class="app" inert>
     <div class="brand">
       <img src="/assets/logos/eyesslim.gif" alt="House of Deceit" />
     </div>
@@ -1078,7 +1078,16 @@ let FINAL_CODE = "3598";
   }
 
   lockBtn.disabled = true; resetBtn.disabled = true;
-  try { const response = await fetch("https://hhyfixoxwxmzncosmcqo.supabase.co/rest/v1/hod_hunt?id=eq.main&select=payload", {headers:{apikey:"sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce"},cache:"no-store",signal:AbortSignal.timeout(5000)}); if(!response.ok)throw Error("Hunt unavailable"); const data=await response.json(); const cfg=data[0]?.payload; if(cfg && typeof cfg.code==="string" && cfg.code.trim() && Array.isArray(cfg.questions) && cfg.questions.length && cfg.questions.every(q=>typeof q.prompt==="string" && Array.isArray(q.answers) && q.answers.length>=2 && q.answers.length<=10 && q.answers.includes(q.correct))){CANONICAL_QUESTIONS=cfg.questions;FINAL_CODE=cfg.code;} } catch(e){console.warn("Using original hunt configuration",e);}
+  const gate=document.getElementById("hunt-gate"),app=document.querySelector(".app"),gateStatus=document.getElementById("hunt-gate-status");
+  async function getConfig(){const response=await fetch("https://hhyfixoxwxmzncosmcqo.supabase.co/rest/v1/hod_hunt?id=eq.main&select=payload",{headers:{apikey:"sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce"},cache:"no-store"});if(!response.ok)throw Error("Hunt unavailable");const data=await response.json();const cfg=data[0]?.payload;if(!cfg||typeof cfg.code!=="string"||!cfg.code.trim()||!Array.isArray(cfg.questions)||!cfg.questions.length||!cfg.questions.every(q=>typeof q.prompt==="string"&&Array.isArray(q.answers)&&q.answers.length>=2&&q.answers.length<=10&&q.answers.includes(q.correct)))throw Error("Hunt unavailable");return cfg;}
+  let cfg;
+  for(;;){try{cfg=await getConfig();gateStatus.textContent="Waiting for the host.";if(cfg.locked!==true)break;}catch(e){gateStatus.textContent="Connecting to the treasure hunt…";}await new Promise(resolve=>setTimeout(resolve,3000));}
+  CANONICAL_QUESTIONS=cfg.questions;FINAL_CODE=cfg.code;
+  gate.hidden=true;app.removeAttribute("inert");
+  let checking=false;
+  async function checkGate(){if(checking)return;checking=true;try{const latest=await getConfig();if(latest.locked===true){gate.hidden=false;app.setAttribute("inert","");location.reload();}}catch(e){}finally{checking=false}}
+  setInterval(checkGate,3000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkGate()});
   modal.querySelector(".codeReveal").textContent="CODE: "+FINAL_CODE;modal.setAttribute("aria-label","Code: "+FINAL_CODE);
   resetBtn.disabled=false;
   buildDisplayData();
