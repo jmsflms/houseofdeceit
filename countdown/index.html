@@ -126,7 +126,7 @@
   .timerBlock{margin-top:-8px;max-width:100%}
   #label{font-size:clamp(22px,3.7vw,60px);margin:0 0 12px}
   #timer{font-size:clamp(36px,8vw,120px)}
-  @media(max-width:600px){body{height:auto;min-height:100dvh;overflow:auto}.page{min-height:450px}.eyes-window{width:min(94vw,560px);height:clamp(120px,22vh,210px)}.timerBlock{margin-top:-12px}#timer{font-size:clamp(34px,10vw,70px)}}
+  @media(max-width:600px){body{height:auto;min-height:100dvh;overflow:auto}.page{min-height:450px}.eyes-window{width:min(94vw,560px);height:clamp(120px,22vh,210px)}.timerBlock{margin-top:12px;position:relative;z-index:1;flex:none;width:100%}#label{font-size:clamp(18px,5.5vw,32px);line-height:1.25;overflow-wrap:anywhere;width:100%}#timer{font-size:clamp(24px,8.5vw,55px);line-height:1.2;max-width:100%}}
 </style>
 <link rel="stylesheet" href="/assets/gameplay.css?v=20261208b">
 <script>if(window.parent!==window && new URLSearchParams(location.search).get('tv')==='1'){document.documentElement.classList.add('tv-embed')}</script><style>html.tv-embed body>.game-nav{display:none!important}html.tv-embed body{padding:0!important}html.tv-embed body>.app{padding-top:clamp(12px,2.2vh,22px)!important}</style></head>
@@ -151,7 +151,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
 
 const supabase = createClient(
   "https://hhyfixoxwxmzncosmcqo.supabase.co",
-  "sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce"
+  "sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce",
+    {auth:{storageKey:"hod-countdown-guest",persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}
 )
 
 
