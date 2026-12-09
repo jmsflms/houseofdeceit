@@ -443,12 +443,12 @@
       .arrowSvg{ height: 46px; }
     }
   </style>
-<script>if(window.parent!==window && new URLSearchParams(location.search).get('tv')==='1'){document.documentElement.classList.add('tv-embed')}</script><style>html.tv-embed body>.game-nav{display:none!important}html.tv-embed body{padding:0!important}html.tv-embed body>.app{padding-top:clamp(12px,2.2vh,22px)!important}</style><style>@media(min-width:900px) and (orientation:landscape){html.tv-embed body{padding-right:180px!important}}</style></head>
+<script>if(window.parent!==window && new URLSearchParams(location.search).get('tv')==='1'){document.documentElement.classList.add('tv-embed')}</script><style>html.tv-embed body>.game-nav{display:none!important}html.tv-embed body{padding:0!important}html.tv-embed body>.app{padding-top:clamp(12px,2.2vh,22px)!important}</style><style>@media(min-width:900px) and (orientation:landscape){html.tv-embed body{padding-right:0!important}}</style><style>.soundBadge{display:none!important} @media(orientation:landscape) and (max-height:650px){html.tv-embed body{overflow:auto}html.tv-embed .app{height:auto;min-height:100%;flex-shrink:0}}</style></head>
 <body class="state-red">
   <nav class="game-nav" aria-label="Game pages"><a href="/countdown/">Countdown</a><a href="/games/">Game rules</a><a href="/leaderboard.html">Leaderboard</a><a href="/hunt/" aria-current="page">Treasure hunt</a><a href="/whispers/">Whisper</a><a href="/fallen/">The Fallen</a></nav>
   <div class="app">
     <div class="brand">
-      <img src="../assets/logos/logo.png" alt="House of Deceit" />
+      <img src="/assets/logos/eyesslim.gif" alt="House of Deceit" />
     </div>
 
     <div class="topbar">
@@ -505,7 +505,7 @@
     </div>
   </div>
 
-  <div class="soundBadge" id="soundBadge">TAP TO ENABLE SOUND</div>
+  <div class="soundBadge" id="soundBadge" hidden>TAP TO ENABLE SOUND</div>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Safe open">
     <div class="modalCard">
@@ -975,6 +975,7 @@ let FINAL_CODE = "3598";
   }
 
   function ensureAudioRunning(){
+    if(document.documentElement.classList.contains('tv-embed')) return;
     try{
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
