@@ -10,7 +10,7 @@
 const URL="https://hhyfixoxwxmzncosmcqo.supabase.co";
 const KEY="sb_publishable_KWvHkZqW2aAipujklitrdg_C7bSBFce";
 const db=createClient(URL,KEY);
-const ROW="leaderboard";
+const ROW=new URLSearchParams(location.search).get("group")==="tvl"?"leaderboard-tvl":"leaderboard";
 async function readBoard(){
  const {data,error}=await db.from("countdowns").select("label,updated_at").eq("id",ROW).maybeSingle();
  if(error)throw error;
