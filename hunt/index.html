@@ -921,13 +921,13 @@ let FINAL_CODE = "3598";
   }, { passive:false });
 
   dial.addEventListener("touchmove", (e) => {
-    if (e.touches && e.touches.length){
+    if (dragging && e.touches && e.touches.length){
       e.preventDefault();
       onDragMove(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, { passive:false });
 
-  dial.addEventListener("touchend", (e) => { e.preventDefault(); onDragEnd(); }, { passive:false });
+  dial.addEventListener("touchend", (e) => { if (!dragging) return; e.preventDefault(); onDragEnd(); }, { passive:false });
   dial.addEventListener("touchcancel", (e) => { e.preventDefault(); onDragEnd(); }, { passive:false });
 
   dial.addEventListener("mousedown", (e) => { if(e.target.closest("#lockBtn"))return;
