@@ -1,0 +1,1 @@
+Upload full-size square images to full/ and 400 × 400 thumbnails to thumbnails/. Edit images.json to add entries in display order, for example {"thumb":"thumbnails/01.webp","full":"full/01.webp","alt":"Guest review"}. Commit changes. Existing placeholder entries can be removed.
