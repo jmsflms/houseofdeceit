@@ -1,0 +1,1 @@
+Upload 400 × 400 compressed WebP thumbnails here, matching names in full/. Aim for under 50 KB each.
