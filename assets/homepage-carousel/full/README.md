@@ -1,0 +1,1 @@
+Upload square full-size images here (e.g. 01.webp). Use matching names in thumbnails/ and add entries to ../images.json.
