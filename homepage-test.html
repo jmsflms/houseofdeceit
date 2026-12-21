@@ -322,14 +322,21 @@
 .triple-carousel{position:relative;width:100%;max-width:750px;margin:20px auto;--gap:clamp(10px,2vw,20px);--peek:clamp(18px,7%,53px);--tile:calc((100% - 2 * var(--peek) - 2 * var(--gap))/3)}.triple-track{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:12px 0 18px}.triple-track::-webkit-scrollbar{display:none}.triple-group{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding:0 var(--peek);scroll-snap-align:center;scroll-snap-stop:always}.triple-group>*{width:100%;min-width:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:16%;box-shadow:0 5px 10px #0009}.photo-carousel img{object-fit:cover;border:3px solid #ffe600;transform:rotate(4deg)}.photo-carousel img:nth-child(2){transform:rotate(-5deg)}.photo-carousel img:nth-child(3){transform:rotate(3deg)}.booking-carousel .triple-group>*{flex-direction:column;text-align:center;text-decoration:none;background:#d32635;color:#fff;border:5px solid #fff;font:400 clamp(.85rem,3.7vw,2rem)/1.05 'Lilita One','Cooper Black',Georgia,serif;text-shadow:1px 2px 1px #80101a;transform:rotate(-4deg);box-shadow:0 5px 0 #80101a,0 9px 15px #0009}.booking-carousel .triple-group>*:nth-child(2){transform:rotate(4deg)}.booking-carousel .triple-group>*:nth-child(3){transform:rotate(-3deg)}.booking-carousel .triple-group>span{background:#555;border-color:#999;color:#bbb;text-shadow:none;box-shadow:0 5px 0 #333}.booking-carousel small{display:block;font:400 clamp(.48rem,1.7vw,.95rem)/1.1 Arial,sans-serif;margin-top:6px;text-shadow:none}.triple-carousel button{position:absolute;z-index:3;top:50%;transform:translateY(-50%);border:1px solid #fff;border-radius:50%;background:#000b;color:#fff;width:30px;height:30px;font-size:22px;line-height:1;cursor:pointer}.triple-prev{left:0}.triple-next{right:0}.triple-group{flex-basis:calc(100% - 2 * var(--peek));padding:0 calc(var(--gap)/2)}@media(max-width:760px){.triple-carousel{--peek:7%;--gap:9px;margin:14px auto}.booking-carousel .triple-group>*{border-width:3px;font-size:clamp(.78rem,3.8vw,1.6rem)}.photo-carousel img{border-width:2px}.triple-carousel button{width:23px;height:23px;font-size:17px}.booking-carousel small{margin-top:4px}}
  .photo-carousel img{cursor:zoom-in}#photo-viewer[hidden]{display:none}#photo-viewer{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(0,0,0,0);transition:background .26s ease;cursor:zoom-out;outline:none;padding:16px}#photo-viewer.visible{background:rgba(0,0,0,.88)}#photo-viewer img{width:min(90vw,85dvh,850px);aspect-ratio:1;object-fit:contain;display:block;max-height:85dvh;cursor:zoom-out}.photo-open{overflow:hidden}@media(prefers-reduced-motion:reduce){#photo-viewer{transition:none}}.hero-copy .review-action{justify-content:center;gap:10px;max-width:750px;margin:20px auto 0}.hero-copy .review-action a{text-align:center;font-size:.88rem;padding:11px 15px}.photo-carousel .triple-group>a.review-tile{overflow:hidden;border:3px solid #ffe600;transform:rotate(4deg);background:#111;cursor:pointer}.photo-carousel .triple-group>a.review-tile:nth-child(2){transform:rotate(-5deg)}.photo-carousel .triple-group>a.review-tile:nth-child(3){transform:rotate(3deg)}.photo-carousel .review-tile img{width:100%;height:100%;object-fit:contain;transform:none!important;border:0;cursor:pointer}.photo-carousel .review-tile:focus-visible,.photo-carousel .triple-group>img:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:760px){.hero-copy .review-action a{font-size:.68rem;padding:10px 11px}.photo-carousel .triple-group>a.review-tile{border-width:2px}}
 
-/* Desktop: show three complete carousel tiles, framed with room for rotation. */
+/* Full-width desktop carousels: show neighbouring tiles at each edge. */
 @media(min-width:761px){
-  .triple-carousel{--peek:0px;--gap:clamp(14px,1.9vw,20px);max-width:900px;border:4px solid #fff;border-radius:15px;background:#080808;padding:8px 42px 10px;box-sizing:border-box}
-  .triple-track{padding:16px 0 18px;scroll-padding-inline:0}
-  .triple-group{flex-basis:100%;padding:0 14px}
+  .hero-copy .wrap{width:100%;max-width:none}
+  .hero-copy h1{margin-left:max(16px,calc((100% - var(--max))/2));margin-right:auto;width:min(900px,calc(100% - 32px))}
+  .triple-carousel{--peek:max(14vw,calc((100% - 1000px)/2));--gap:clamp(14px,1.8vw,24px);width:100%;max-width:none;border:0;border-radius:0;background:transparent;padding:0}
+  .triple-track{padding:16px 0 18px}
+  .triple-group{flex-basis:calc(100% - 2 * var(--peek));padding:0 14px}
   .triple-carousel button{width:32px;height:32px;background:#080808}
-  .triple-prev{left:7px}.triple-next{right:7px}
+  .triple-prev{left:12px}.triple-next{right:12px}
 }
+/* Try the same blurred background as the booking page. */
+html{background:var(--black)}
+body{position:relative;isolation:isolate;min-height:100vh;background:var(--black)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0005,#0005),url("/assets/images/deceitgram-blurred.webp") center center/cover no-repeat}
+.hero-copy,.purple{background:transparent}
 </style>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
