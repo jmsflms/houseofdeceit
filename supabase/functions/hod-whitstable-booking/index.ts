@@ -1,7 +1,7 @@
 import Stripe from "npm:stripe@23.2.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const enabled = false; // Switch on only after webhook and checkout verification.
+const enabled = true;
 const base = "https://www.houseofdeceit.com/Whitstable/";
 const prices: Record<number,string> = {
   9675:"price_1UpOXkGjyRVqIFxElRgeuxvd",12450:"price_1UpOXaGjyRVqIFxEt84jcsfL",
@@ -103,6 +103,7 @@ async function onCheckout(event:Stripe.Event){
   if(!isOwn(session)||session.metadata.booking_id!==r.id||session.client_reference_id!==r.id||
      !session.livemode||session.mode!=="payment"||session.currency!=="gbp"||session.amount_total!==r.unit_pence||
      (r.stripe_session_id&&r.stripe_session_id!==session.id)) throw new Error("session_mismatch");
+  await patch(r.id,{last_stripe_event_type:event.type,last_stripe_event_at:new Date().toISOString()});
   if(session.payment_status==="paid"){
     if(!active.includes(r.status)) throw new Error("paid_after_release");
     const customer=idOf(session.customer);
@@ -154,15 +155,24 @@ Deno.serve(async(req)=>{
   if(!allowed.has(origin))return answer({error:"Forbidden"},403,origin);
   try{
     const body=await req.json();
-    if(body.action==="readiness"){
-      let priceVerified=false;
-      try{if(stripe){const p=await stripe.prices.retrieve(prices[16600]);priceVerified=p.livemode&&p.active&&p.currency==="gbp"&&p.unit_amount===16600;}}catch{}
-      return answer({checkoutEnabled:enabled,priceVerified,webhookConfigured:signing.startsWith("whsec_")},200,origin);
-    }
     if(body.action==="availability"){
-      const {data,error}=await db.from(table).select("start_date").in("status",active);
+      const {data,error}=await db.from(table).select("start_date,status").in("status",active);
       if(error)throw new Error("availability");
-      return answer({unavailable:data.map(x=>x.start_date)},200,origin);
+      return answer({unavailable:data.map(x=>x.start_date),booked:data.filter(x=>["deposit_paid","balance_paid"].includes(x.status)).map(x=>x.start_date),checkoutEnabled:enabled&&!!stripe&&signing.startsWith("whsec_")},200,origin);
+    }
+    if(body.action==="cancel"){
+      if(typeof body.token!=="string"||!uuid.test(body.token))return answer({error:"Invalid booking reference"},400,origin);
+      const r=await rowBy("request_token",body.token);
+      if(!r)return answer({error:"Booking not found"},404,origin);
+      if(!stripe||!r.stripe_session_id||r.status!=="holding")return answer({status:r.status},200,origin);
+      let session=await stripe.checkout.sessions.retrieve(r.stripe_session_id);
+      if(!isOwn(session)||session.metadata?.booking_id!==r.id)throw new Error("session_mismatch");
+      if(session.status==="open"){
+        try{session=await stripe.checkout.sessions.expire(r.stripe_session_id,{}, {idempotencyKey:"hod-cancel-"+r.id});}
+        catch{session=await stripe.checkout.sessions.retrieve(r.stripe_session_id);}
+      }
+      if(session.status==="expired"&&session.payment_status!=="paid")await patch(r.id,{status:"expired",checkout_url:null},["holding"]);
+      const latest=await rowBy("id",r.id);return answer({status:latest.status},200,origin);
     }
     if(body.action==="status"){
       if(typeof body.token!=="string"||!uuid.test(body.token))return answer({error:"Invalid booking reference"},400,origin);
@@ -171,16 +181,19 @@ Deno.serve(async(req)=>{
       return answer({status:r.status,date:r.start_date,paying:r.paying_guests,children:r.children,deposit:r.unit_pence,balance:(r.paying_guests-1)*r.unit_pence},200,origin);
     }
     if(body.action!=="create")return answer({error:"Unknown action"},400,origin);
-    if(!enabled||!stripe||!signing)return answer({error:"Online booking is not yet available"},503,origin);
+    if(!enabled||!stripe||!signing.startsWith("whsec_"))return answer({error:"Online booking is not yet available"},503,origin);
     if(typeof body.token!=="string"||!uuid.test(body.token)||typeof body.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(body.date)||!Number.isInteger(body.paying)||!Number.isInteger(body.children)||body.paying<1||body.children<0||body.paying+body.children<10||body.paying+body.children>15)
       return answer({error:"Invalid booking details"},400,origin);
+    const quoted=await db.rpc("hod_whitstable_price",{p_date:body.date});
+    if(quoted.error||!prices[quoted.data])return answer({error:"Invalid booking date"},400,origin);
+    const price=await stripe.prices.retrieve(prices[quoted.data]);
+    if(!price.livemode||!price.active||price.currency!=="gbp"||price.unit_amount!==quoted.data)throw new Error("price_mismatch");
     const {data:r,error}=await db.rpc("hod_whitstable_reserve",{p_date:body.date,p_paying:body.paying,p_children:body.children,p_token:body.token});
     if(error||!r)return answer({error:"This date is no longer available or booking details are invalid."},409,origin);
     if(r.status!=="holding")return answer({error:"This booking request is no longer open."},409,origin);
     if(r.checkout_url&&r.stripe_session_id&&Date.parse(r.checkout_expires_at)>Date.now())return answer({url:r.checkout_url},200,origin);
     if(Date.parse(r.checkout_expires_at)<Date.now()+30*60*1000)return answer({error:"This reservation has expired. Please try again later."},409,origin);
-    const price=await stripe.prices.retrieve(prices[r.unit_pence]);
-    if(!price.livemode||!price.active||price.currency!=="gbp"||price.unit_amount!==r.unit_pence)throw new Error("price_mismatch");
+    if(r.unit_pence!==quoted.data)throw new Error("price_mismatch");
     const session=await stripe.checkout.sessions.create({
       mode:"payment",line_items:[{price:prices[r.unit_pence],quantity:1}],
       customer_creation:"always",client_reference_id:r.id,
