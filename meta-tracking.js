@@ -5,14 +5,15 @@
   const GA_ID = 'G-RZGX9SX1GP';
   const ANALYTICS_KEY = 'hod-analytics-consent-v1';
   const GA_LEAD_KEY = 'hod-ga-lead-session-v1';
-  const ANALYTICS_PAGE = location.pathname !== '/privacy.html';
+  const paymentReturn = new URLSearchParams(location.search).has('booking') || new URLSearchParams(location.search).has('cancelled');
+  const ANALYTICS_PAGE = !paymentReturn && location.pathname !== '/privacy.html';
   let analyticsChoice = readChoice(ANALYTICS_KEY);
   let analyticsInitialised = false;
   let analyticsPageSent = false;
   let analyticsPendingLead = false;
   let analyticsLeadSent = false;
   const PIXEL_ID = '897956483285845';
-  const MEASURE_PAGE = ['/', '/index.html', '/bookings.html'].includes(location.pathname);
+  const MEASURE_PAGE = !paymentReturn && ['/', '/index.html', '/Whitstable/', '/Whitstable/index.html'].includes(location.pathname);
   const CONSENT_KEY = 'hod-advertising-consent-v1';
   const LEAD_KEY = 'hod-meta-lead-session-v1';
   const SIX_MONTHS = 180 * 24 * 60 * 60 * 1000;
@@ -33,7 +34,7 @@
   function analyticsLead() {
     if (analyticsChoice !== 'accepted' || !analyticsInitialised || !analyticsPendingLead || analyticsLeadSent) return;
     try { if (sessionStorage.getItem(GA_LEAD_KEY) === 'sent') return; } catch (_) {}
-    window.gtag('event', 'generate_lead', {send_to: GA_ID, lead_source: 'Availability calendar'});
+    window.gtag('event', 'generate_lead', {send_to: GA_ID, lead_source: 'Email signup'});
     analyticsLeadSent = true;
     analyticsPendingLead = false;
     try { sessionStorage.setItem(GA_LEAD_KEY, 'sent'); } catch (_) {}
@@ -90,7 +91,7 @@
   function sendLead() {
     if (choice !== 'accepted' || !initialised || !pendingLead || leadSent || hasLead()) return;
     try {
-      window.fbq('track', 'Lead', {content_name: 'Availability unlocked', content_category: 'House of Deceit'});
+      window.fbq('track', 'Lead', {content_name: 'Email signup', content_category: 'House of Deceit'});
       leadSent = true;
       pendingLead = false;
       try { sessionStorage.setItem(LEAD_KEY, 'sent'); } catch (_) {}
@@ -157,7 +158,7 @@
   banner.setAttribute('role', 'region');
   banner.setAttribute('aria-label', 'Cookie choices');
   banner.hidden = choice !== null && analyticsChoice !== null;
-  banner.innerHTML = '<p><strong>Optional cookies</strong><br>Google Analytics measures website visits and successful sign-ups. Meta measures advertising visits and sign-ups. You can view dates and book if you reject both. <a href="privacy.html">Privacy notice</a></p><div class="hod-cookie-actions"><button type="button" data-choice="accepted">Accept all</button><button type="button" data-choice="rejected">Reject all</button></div>';
+  banner.innerHTML = '<p><strong>Optional cookies</strong><br>Google Analytics measures website visits and successful sign-ups. Meta measures advertising visits and sign-ups. You can view dates and book if you reject both. <a href="/privacy.html">Privacy notice</a></p><div class="hod-cookie-actions"><button type="button" data-choice="accepted">Accept all</button><button type="button" data-choice="rejected">Reject all</button></div>';
   banner.querySelectorAll('[data-choice]').forEach(function (button) {
     button.addEventListener('click', function () { choose(button.getAttribute('data-choice')); });
   });
@@ -172,13 +173,22 @@
   (document.querySelector('footer .wrap') || document.querySelector('footer') || document.querySelector('main') || document.body).appendChild(settingsContainer);
 
   window.HODTracking = {
-    // Called only after saveLead succeeds AND the date calendar loads.
+    // Called only after Mailchimp confirms a successful email signup.
     lead: function () {
       if (analyticsChoice !== 'rejected') { analyticsPendingLead = true; analyticsLead(); }
       if (choice !== 'rejected') { pendingLead = true; sendLead(); }
     },
     openSettings: openSettings
   };
+  const signupResponse = document.getElementById('mce-success-response');
+  if (signupResponse && MEASURE_PAGE) {
+    const observer = new MutationObserver(function () {
+      if (signupResponse.style.display !== 'none' && signupResponse.textContent.trim()) {
+        window.HODTracking.lead();
+      }
+    });
+    observer.observe(signupResponse, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['style']});
+  }
   // Apply preference changes made in another tab, including withdrawal.
   window.addEventListener('storage', function (event) {
     if (event.key !== CONSENT_KEY && event.key !== ANALYTICS_KEY && event.key !== null) return;
