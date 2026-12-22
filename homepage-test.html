@@ -340,6 +340,94 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </style>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<style id="hod-demo-style">
+#what-happens{scroll-margin-top:100px;padding:48px 0}
+#what-happens .hod-demo{--d-gold:#ffe359;--d-red:#ff3250;--d-muted:#aaa0aa;width:100%;margin:24px auto 0;color:#fff;background:#080709;border:3px solid #fff;border-radius:16px;box-shadow:0 12px 40px #0008;overflow:hidden;font:16px/1.3 Arial,sans-serif}
+.hod-demo .demo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 15px;border-bottom:1px solid #39313c;background:#000;min-height:53px}
+.hod-demo .demo-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.hod-demo .demo-brand img{display:block;width:94px;height:34px;object-fit:contain}
+.hod-demo .demo-tag{color:#d5cbd6;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hod-demo button{font:800 13px/1.2 Arial,sans-serif;cursor:pointer;color:#f6edf1;background:#171217;border:1px solid #4d414e;min-height:40px;border-radius:9px}
+.hod-demo button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hod-demo .demo-toggle{flex:0 0 auto;padding:8px 11px;min-width:82px}
+.hod-demo .demo-progress{height:3px;background:#28202c}
+.hod-demo .demo-progress i{height:100%;display:block;width:0%;background:var(--d-red)}
+.hod-demo .demo-body{display:grid;grid-template-columns:minmax(0,1fr) 150px;min-width:0}
+.hod-demo .demo-tabs{display:grid;grid-template-columns:1fr;align-content:center;gap:8px;padding:12px 10px;background:#000;border-left:1px solid #39313c}
+.hod-demo .demo-tabs button{width:100%;padding:6px;min-width:0;white-space:normal}
+.hod-demo .demo-tabs button[aria-pressed=true]{border-color:var(--d-red);background:#470a19;color:#fff;box-shadow:0 0 15px #ff32501f}
+.hod-demo .demo-stage{position:relative;min-width:0;height:360px;background:#000;isolation:isolate;overflow:hidden}
+.hod-demo .demo-scene{position:absolute;inset:0;min-width:0;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:11px;overflow:hidden}
+.hod-demo .demo-scene[hidden]{display:none!important}
+.hod-demo .demo-scene.demo-in{animation:demo-in .28s ease-out both}
+@keyframes demo-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.hod-demo .demo-title{font:900 clamp(21px,3vw,34px)/1.08 Georgia,serif;text-transform:uppercase;color:var(--d-gold);margin:0;letter-spacing:.015em}
+.hod-demo .demo-small{font:800 11px/1.2 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--d-gold)}
+.hod-demo .demo-countdown img{width:min(310px,80%);height:85px;object-fit:contain}
+.hod-demo .demo-countdown .demo-title{font:bold clamp(18px,3vw,27px)/1.2 monospace;color:#ff2a2a;letter-spacing:0;text-shadow:0 0 20px #ff00005c}
+.hod-demo .demo-clock{font:900 clamp(37px,7vw,87px)/1.06 monospace;letter-spacing:-.04em;color:#ff2a2a;text-shadow:0 0 28px #ff000066;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hod-demo .demo-hunt{background:radial-gradient(ellipse at 50% 20%,#361848,#120817 72%);gap:10px}
+.hod-demo .demo-hunt-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;width:min(100%,520px)}
+.hod-demo .demo-dial{position:relative;justify-self:center;width:min(100%,192px);aspect-ratio:1;border:2px solid #c29ed5;border-radius:50%;background:repeating-conic-gradient(from -18deg,#7e5298 0deg 1deg,#382149 1deg 35deg,#7e5298 35deg 36deg,#54306d 36deg 71deg);box-shadow:inset 0 0 15px #0008,0 6px 16px #0007}
+.hod-demo .demo-dial:before{content:"";position:absolute;inset:23%;border-radius:50%;background:#160d1f;border:1px solid #9978b1;box-shadow:0 0 15px #0007}
+.hod-demo .demo-dial-n{position:absolute;inset:7%;font:bold 12px Arial;transform:rotate(var(--rot));color:#fff}
+.hod-demo .demo-dial-n span{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(var(--back))}
+.hod-demo .demo-dial-centre{position:absolute;inset:31%;display:grid;place-items:center;font:900 clamp(18px,3vw,27px) Georgia;color:#fff}
+.hod-demo .demo-needle{position:absolute;inset:0;transform:rotate(0deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hod-demo .demo-needle:before{content:"";position:absolute;top:2%;left:calc(50% - 7px);border-left:7px solid transparent;border-right:7px solid transparent;border-top:14px solid #ffe359;filter:drop-shadow(0 1px 3px #000)}
+.hod-demo .demo-clue{min-width:0;text-align:left;display:grid;gap:10px}
+.hod-demo .demo-clue strong{font:900 clamp(19px,2.7vw,28px)/1.13 Georgia,serif;color:#fff;overflow-wrap:break-word}
+.hod-demo .demo-code{font:bold clamp(18px,3vw,26px)/1.2 monospace;color:#e0bbf9;letter-spacing:.1em;white-space:nowrap}
+.hod-demo .demo-answer{background:#251233;border:1px solid #8362a0;border-radius:7px;padding:8px 10px;font-size:12px;font-weight:800;color:#efe1ff;transition:background .25s,border-color .25s}
+.hod-demo .demo-answer.solved{background:#194b36;color:#b1f5c5;border-color:#76dc99}
+.hod-demo .demo-leaders{width:min(100%,505px)}
+.hod-demo .demo-rows{height:176px;position:relative;margin-top:8px;display:block}
+.hod-demo .demo-row{position:absolute;left:0;right:0;transform:translateY(var(--y));height:38px;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:0 12px;background:#161316;border:1px solid #382c34;border-radius:7px;text-align:left;transition:transform .52s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s}
+.hod-demo .demo-row b:first-child{color:var(--d-gold)}
+.hod-demo .demo-row[data-rank="1"]{background:#340e1c;border-color:#bd3257}
+.hod-demo .demo-row .demo-score{font-variant-numeric:tabular-nums;font-weight:900;color:#fff}
+.hod-demo .demo-row .demo-bonus{color:#84f5a8;font-size:11px;margin-right:6px;opacity:0;transition:opacity .2s}
+.hod-demo .demo-row .demo-bonus.shown{opacity:1}
+.hod-demo .demo-whisper{background:radial-gradient(ellipse at center,#28121d,#000 76%)}
+.hod-demo .demo-whisper img{width:min(310px,80%);height:75px;object-fit:contain;opacity:.72}
+.hod-demo .demo-message{max-width:90%;font:900 clamp(22px,3.8vw,41px)/1.22 Georgia,serif;min-height:2.55em;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(7px);transition:opacity .4s,transform .4s}
+.hod-demo .demo-message.shown{opacity:1;transform:none}
+.hod-demo .demo-cast{width:min(100%,480px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hod-demo .demo-person{min-width:0;background:#171217;border:1px solid #ffe359;border-radius:6px;position:relative;overflow:hidden;aspect-ratio:1.55;display:grid;place-items:center}
+.hod-demo .demo-portrait{position:absolute;inset:0 0 23px;display:grid;place-items:center;background:radial-gradient(circle at 50% 24%,#554359,#100d18 65%);color:#e6d9e7;font:bold 24px Georgia,serif}
+.hod-demo .demo-person-name{position:absolute;bottom:0;left:0;right:0;background:#09080d;padding:4px 2px;color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
+.hod-demo .demo-cross{position:absolute;inset:0 0 23px;display:grid;place-items:center;opacity:0;background:#0008;transition:opacity .35s}
+.hod-demo .demo-cross:before,.hod-demo .demo-cross:after{content:"";position:absolute;width:74%;height:5px;border-radius:5px;background:#ed1736;box-shadow:0 0 6px #000;transform:rotate(31deg) scaleX(0);transition:transform .28s}
+.hod-demo .demo-cross:after{transform:rotate(-31deg) scaleX(0);transition-delay:.16s}
+.hod-demo .demo-person.out{border-color:#ed1736}
+.hod-demo .demo-person.out .demo-cross{opacity:1}
+.hod-demo .demo-person.out .demo-cross:before{transform:rotate(31deg) scaleX(1)}
+.hod-demo .demo-person.out .demo-cross:after{transform:rotate(-31deg) scaleX(1)}
+.hod-demo .demo-finale{background:radial-gradient(ellipse at 50% 45%,#4a1425,#080508 70%)}
+.hod-demo .demo-finale img{width:min(370px,85%);height:100px;object-fit:contain}
+.hod-demo .demo-finale .demo-result{font:900 clamp(33px,6.6vw,65px)/1.03 Georgia,serif;text-transform:uppercase;color:var(--d-gold);max-width:95%;opacity:0;transform:scale(.92);transition:opacity .5s,transform .5s}
+.hod-demo .demo-result.shown{opacity:1;transform:none}
+@media(max-width:620px){
+#what-happens{padding:34px 0;scroll-margin-top:64px}
+#what-happens .hod-demo{margin-top:16px;border-width:2px;border-radius:12px}
+.hod-demo .demo-top{padding:7px 10px;gap:6px}
+.hod-demo .demo-brand{gap:4px}.hod-demo .demo-brand img{width:65px;height:28px}.hod-demo .demo-tag{font-size:9px;letter-spacing:.02em}
+.hod-demo .demo-toggle{min-width:68px;padding:6px 7px;min-height:36px;font-size:12px}
+.hod-demo .demo-body{grid-template-columns:1fr}
+.hod-demo .demo-stage{height:300px}
+.hod-demo .demo-scene{padding:13px 10px}
+.hod-demo .demo-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px;border-left:0;border-top:1px solid #39313c}
+.hod-demo .demo-tabs button{font-size:11px;min-height:39px;padding:4px}
+.hod-demo .demo-hunt-layout{gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hod-demo .demo-dial{width:min(100%,160px)}
+.hod-demo .demo-dial-n{font-size:10px}
+.hod-demo .demo-cast{max-width:355px}
+.hod-demo .demo-person{aspect-ratio:1.27}
+.hod-demo .demo-row{height:37px;font-size:15px}
+.hod-demo .demo-clue strong{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.hod-demo .demo-scene.demo-in{animation:none}.hod-demo *, .hod-demo *:before,.hod-demo *:after{transition:none!important}}
+</style>
 </head>
 <body>
 <header>
@@ -374,7 +462,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </div>
   </section>
 
-  <section class="purple" id="what-happens"><div class="wrap intro-copy"><h2>What Happens?</h2></div></section>
+  <section class="purple" id="what-happens"><div class="wrap intro-copy"><h2>What Happens?</h2>
+<div class="hod-demo" id="hod-game-demo" aria-label="Animated example game screens">
+  <div class="demo-top"><div class="demo-brand"><img src="/assets/logos/deceitful_eyes.webp" alt="House of Deceit"><span class="demo-tag">Game screen preview</span></div><button type="button" class="demo-toggle" aria-label="Pause demo">❚❚ Pause</button></div>
+  <div class="demo-progress" aria-hidden="true"><i></i></div>
+  <div class="demo-body"><div class="demo-stage">
+    <div class="demo-scene demo-countdown" data-demo-screen="0"><img src="/assets/logos/deceitful_eyes.webp" alt=""><h3 class="demo-title">THE NEXT MURDER</h3><div class="demo-clock" aria-label="Countdown" data-demo-clock>00:00:04</div></div>
+    <div class="demo-scene demo-hunt" data-demo-screen="1" hidden><h3 class="demo-title">Treasure Hunt</h3><div class="demo-hunt-layout"><div class="demo-dial" aria-hidden="true"><span class="demo-dial-n" style="--rot:0deg;--back:0deg"><span>0</span></span><span class="demo-dial-n" style="--rot:36deg;--back:-36deg"><span>1</span></span><span class="demo-dial-n" style="--rot:72deg;--back:-72deg"><span>2</span></span><span class="demo-dial-n" style="--rot:108deg;--back:-108deg"><span>3</span></span><span class="demo-dial-n" style="--rot:144deg;--back:-144deg"><span>4</span></span><span class="demo-dial-n" style="--rot:180deg;--back:-180deg"><span>5</span></span><span class="demo-dial-n" style="--rot:216deg;--back:-216deg"><span>6</span></span><span class="demo-dial-n" style="--rot:252deg;--back:-252deg"><span>7</span></span><span class="demo-dial-n" style="--rot:288deg;--back:-288deg"><span>8</span></span><span class="demo-dial-n" style="--rot:324deg;--back:-324deg"><span>9</span></span><div class="demo-dial-centre">Q1</div><div class="demo-needle"></div></div><div class="demo-clue"><span class="demo-small">Example clue</span><strong>How many boats can you see in the harbour?</strong><div class="demo-code">• • • •</div><div class="demo-answer">LOCK ANSWER</div></div></div></div>
+    <div class="demo-scene" data-demo-screen="2" hidden><h3 class="demo-title">Leaderboard</h3><div class="demo-leaders"><div class="demo-rows"><div class="demo-row" data-rank="1" data-leader="0" style="--y:0px"><b>1</b><span>Maya</span><b class="demo-score"><span class="demo-points">120</span></b></div><div class="demo-row" data-rank="2" data-leader="1" style="--y:44px"><b>2</b><span>Alex</span><b class="demo-score"><span class="demo-bonus">+40</span><span class="demo-points">100</span></b></div><div class="demo-row" data-rank="3" data-leader="2" style="--y:88px"><b>3</b><span>Jo</span><b class="demo-score"><span class="demo-points">75</span></b></div><div class="demo-row" data-rank="4" data-leader="3" style="--y:132px"><b>4</b><span>Sam</span><b class="demo-score"><span class="demo-points">50</span></b></div></div></div></div>
+    <div class="demo-scene demo-whisper" data-demo-screen="3" hidden><img src="/assets/logos/deceitful_eyes.webp" alt=""><h3 class="demo-title">Anonymous Whisper</h3><div class="demo-message">“Someone is lying about the treasure hunt.”</div></div>
+    <div class="demo-scene" data-demo-screen="4" hidden><h3 class="demo-title">The Suspects</h3><div class="demo-cast"><div class="demo-person" data-player="0"><span class="demo-portrait" aria-hidden="true">M</span><span class="demo-cross" aria-hidden="true"></span><span class="demo-person-name">Maya</span></div><div class="demo-person" data-player="1"><span class="demo-portrait" aria-hidden="true">A</span><span class="demo-cross" aria-hidden="true"></span><span class="demo-person-name">Alex</span></div><div class="demo-person" data-player="2"><span class="demo-portrait" aria-hidden="true">J</span><span class="demo-cross" aria-hidden="true"></span><span class="demo-person-name">Jo</span></div><div class="demo-person" data-player="3"><span class="demo-portrait" aria-hidden="true">S</span><span class="demo-cross" aria-hidden="true"></span><span class="demo-person-name">Sam</span></div><div class="demo-person" data-player="4"><span class="demo-portrait" aria-hidden="true">C</span><span class="demo-cross" aria-hidden="true"></span><span class="demo-person-name">Charlie</span></div><div class="demo-person" data-player="5"><span class="demo-portrait" aria-hidden="true">R</span><span class="demo-cross" aria-hidden="true"></span><span class="demo-person-name">Rory</span></div></div><span class="demo-small demo-remaining">6 players remain</span></div>
+    <div class="demo-scene demo-finale" data-demo-screen="5" hidden><img src="/assets/logos/deceitful_eyes.webp" alt=""><h3 class="demo-title">The Final Reveal</h3><div class="demo-result">THE INNOCENTS WIN</div></div>
+  </div><div class="demo-tabs" role="group" aria-label="Choose a game screen"><button type="button" data-demo-tab="0" aria-pressed="true">Countdown</button><button type="button" data-demo-tab="1" aria-pressed="false">Treasure Hunt</button><button type="button" data-demo-tab="2" aria-pressed="false">Leaderboard</button><button type="button" data-demo-tab="3" aria-pressed="false">Whisper</button><button type="button" data-demo-tab="4" aria-pressed="false">Cast</button><button type="button" data-demo-tab="5" aria-pressed="false">Final Reveal</button></div></div>
+</div></div></section>
 
   <section id="experience" class="experience-section">
     <div class="wrap intro-copy">
@@ -496,5 +596,32 @@ fetch('assets/homepage-carousel/images.json',{cache:'no-cache'}).then(r=>{if(!r.
   const tiles=photoItems(paths);if(tiles.length)setup(p,tiles);
 }).catch(()=>{});
 })();
-</script><div id="photo-viewer" role="dialog" aria-modal="true" aria-label="Enlarged photo" hidden><img alt=""></div><script>(()=>{const viewer=document.getElementById('photo-viewer'),image=viewer.querySelector('img'),carousel=document.querySelector('.photo-carousel');let origin=null,active=false,anim=null,token=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function frames(rect){const end=image.getBoundingClientRect();return [{transform:'translate('+(rect.left+rect.width/2-end.left-end.width/2)+'px,'+(rect.top+rect.height/2-end.top-end.height/2)+'px) scale('+rect.width/end.width+','+rect.height/end.height+')',opacity:.85},{transform:'none',opacity:1}]}function open(tile){if(active)return;active=true;origin=tile;const id=++token;image.src=tile.currentSrc||tile.src;image.alt=tile.alt;viewer.hidden=false;document.body.classList.add('photo-open');viewer.classList.add('visible');viewer.focus();const rect=tile.getBoundingClientRect();if(!reduced.matches)anim=image.animate(frames(rect),{duration:330,easing:'cubic-bezier(.22,.8,.25,1)'});const full=new Image();full.onload=()=>{if(active&&id===token)image.src=full.src};full.src=tile.dataset.full||tile.src}function close(){if(!active)return;active=false;++token;anim?.cancel();viewer.classList.remove('visible');const finish=()=>{if(active)return;viewer.hidden=true;document.body.classList.remove('photo-open');origin?.focus({preventScroll:true})};if(reduced.matches||!origin){finish();return}anim=image.animate(frames(origin.getBoundingClientRect()).reverse(),{duration:260,easing:'ease-in-out'});anim.onfinish=finish;anim.oncancel=finish}viewer.tabIndex=-1;viewer.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.photo-carousel img:not(.review-image)')){e.preventDefault();open(e.target)}});let start;carousel.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);carousel.addEventListener('click',e=>{const dragged=start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>=10;if(e.target.closest('.review-tile')){if(dragged)e.preventDefault();return}if(e.target.matches('img')&&!dragged)open(e.target)});function accessible(){carousel.querySelectorAll('img:not(.review-image)').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label','Enlarge '+i.alt)})}new MutationObserver(accessible).observe(carousel.querySelector('.triple-track'),{childList:true,subtree:true});accessible()})();</script></body>
+</script><div id="photo-viewer" role="dialog" aria-modal="true" aria-label="Enlarged photo" hidden><img alt=""></div><script>(()=>{const viewer=document.getElementById('photo-viewer'),image=viewer.querySelector('img'),carousel=document.querySelector('.photo-carousel');let origin=null,active=false,anim=null,token=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function frames(rect){const end=image.getBoundingClientRect();return [{transform:'translate('+(rect.left+rect.width/2-end.left-end.width/2)+'px,'+(rect.top+rect.height/2-end.top-end.height/2)+'px) scale('+rect.width/end.width+','+rect.height/end.height+')',opacity:.85},{transform:'none',opacity:1}]}function open(tile){if(active)return;active=true;origin=tile;const id=++token;image.src=tile.currentSrc||tile.src;image.alt=tile.alt;viewer.hidden=false;document.body.classList.add('photo-open');viewer.classList.add('visible');viewer.focus();const rect=tile.getBoundingClientRect();if(!reduced.matches)anim=image.animate(frames(rect),{duration:330,easing:'cubic-bezier(.22,.8,.25,1)'});const full=new Image();full.onload=()=>{if(active&&id===token)image.src=full.src};full.src=tile.dataset.full||tile.src}function close(){if(!active)return;active=false;++token;anim?.cancel();viewer.classList.remove('visible');const finish=()=>{if(active)return;viewer.hidden=true;document.body.classList.remove('photo-open');origin?.focus({preventScroll:true})};if(reduced.matches||!origin){finish();return}anim=image.animate(frames(origin.getBoundingClientRect()).reverse(),{duration:260,easing:'ease-in-out'});anim.onfinish=finish;anim.oncancel=finish}viewer.tabIndex=-1;viewer.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.photo-carousel img:not(.review-image)')){e.preventDefault();open(e.target)}});let start;carousel.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);carousel.addEventListener('click',e=>{const dragged=start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>=10;if(e.target.closest('.review-tile')){if(dragged)e.preventDefault();return}if(e.target.matches('img')&&!dragged)open(e.target)});function accessible(){carousel.querySelectorAll('img:not(.review-image)').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label','Enlarge '+i.alt)})}new MutationObserver(accessible).observe(carousel.querySelector('.triple-track'),{childList:true,subtree:true});accessible()})();</script><script id="hod-demo-script">
+(()=>{'use strict';
+const demo=document.getElementById('hod-game-demo');if(!demo)return;
+const screens=[...demo.querySelectorAll('[data-demo-screen]')],tabs=[...demo.querySelectorAll('[data-demo-tab]')],toggle=demo.querySelector('.demo-toggle'),progress=demo.querySelector('.demo-progress i'),clock=demo.querySelector('[data-demo-clock]'),needle=demo.querySelector('.demo-needle'),answer=demo.querySelector('.demo-answer'),code=demo.querySelector('.demo-code'),message=demo.querySelector('.demo-message'),result=demo.querySelector('.demo-result'),remaining=demo.querySelector('.demo-remaining'),people=[...demo.querySelectorAll('.demo-person')],leaders=[...demo.querySelectorAll('.demo-row')],bonus=demo.querySelector('.demo-bonus');
+const duration=[3400,3700,3500,3500,3500,3500],reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let scene=0,elapsed=0,previous=0,frame=0,visible=false,playing=!reduced.matches,manual=false,lastStage=-1;
+function toggleLabel(){toggle.textContent=playing?'❚❚ Pause':'▶ Play';toggle.setAttribute('aria-label',playing?'Pause demo':'Play demo')}
+function setRank(index,rank,points){const row=leaders[index];row.dataset.rank=String(rank);row.style.setProperty('--y',((rank-1)*44)+'px');row.firstElementChild.textContent=String(rank);row.querySelector('.demo-points').textContent=String(points)}
+function reset(){clock.textContent='00:00:04';needle.style.transform='rotate(0deg)';answer.textContent='LOCK ANSWER';answer.classList.remove('solved');code.textContent='• • • •';setRank(0,1,120);setRank(1,2,100);setRank(2,3,75);setRank(3,4,50);bonus.classList.remove('shown');message.classList.remove('shown');result.classList.remove('shown');people.forEach(p=>{p.classList.remove('out');p.querySelector('.demo-person-name').textContent=['Maya','Alex','Jo','Sam','Charlie','Rory'][Number(p.dataset.player)]});remaining.textContent='6 players remain';lastStage=-1}
+function show(index,initial=0){scene=index;elapsed=initial;reset();screens.forEach((s,i)=>{s.hidden=i!==scene;s.classList.remove('demo-in');if(i===scene)s.classList.add('demo-in')});tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===scene)));draw()}
+function draw(){const stage=scene===0?Math.floor(elapsed/1000):scene===1?Math.floor(elapsed/420):scene===2?Number(elapsed>=950):scene===3?Number(elapsed>=350):scene===4?Number(elapsed>=850)+Number(elapsed>=1900):Number(elapsed>=420);progress.style.width=Math.min(100,elapsed/duration[scene]*100)+'%';if(stage===lastStage)return;lastStage=stage;
+if(scene===0){const s=Math.max(0,3-Math.floor(elapsed/1000));clock.textContent='00:00:0'+s}
+if(scene===1){const solved=elapsed>=2100;needle.style.transform='rotate('+(solved?252:Math.min(7,stage)*36)+'deg)';code.textContent=solved?'7 • • •':'• • • •';answer.textContent=solved?'✓ CLUE SOLVED':'LOCK ANSWER';answer.classList.toggle('solved',solved)}
+if(scene===2&&stage){setRank(0,2,120);setRank(1,1,140);bonus.classList.add('shown')}
+if(scene===3)message.classList.toggle('shown',stage>0);
+if(scene===4){const out=stage>0?1:0;people[1].classList.toggle('out',!!out);people[1].querySelector('.demo-person-name').textContent=out?'Alex · OUT':'Alex';people[4].classList.toggle('out',stage>1);people[4].querySelector('.demo-person-name').textContent=stage>1?'Charlie · OUT':'Charlie';remaining.textContent=(6-stage)+' players remain'}
+if(scene===5)result.classList.toggle('shown',stage>0);
+}
+function tick(t){frame=0;if(!playing||!visible||document.hidden){previous=0;return}if(previous)elapsed+=Math.min(t-previous,200);previous=t;if(elapsed>=duration[scene]){const next=(scene+1)%screens.length;show(next,elapsed-duration[scene])}else draw();frame=requestAnimationFrame(tick)}
+function schedule(){if(frame)cancelAnimationFrame(frame);frame=0;previous=0;if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+toggle.addEventListener('click',()=>{manual=true;playing=!playing;if(playing&&elapsed>=duration[scene]-80)show((scene+1)%screens.length);toggleLabel();schedule()});
+tabs.forEach((button,i)=>button.addEventListener('click',()=>{manual=true;playing=false;show(i, duration[i]*.80);toggleLabel();schedule()}));
+if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.30}).observe(demo)}else{visible=true;schedule()}
+document.addEventListener('visibilitychange',schedule);reduced.addEventListener?.('change',()=>{if(!manual){playing=!reduced.matches;toggleLabel();schedule()}});
+show(0);toggleLabel();schedule();
+})();
+</script>
+</body>
 </html>
