@@ -462,6 +462,23 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 }
 @media(prefers-reduced-motion:reduce){.hod-demo .demo-wave i{animation:none!important}}
 </style>
+<style id="hod-mailing-list-style">
+#mailing-list{width:100%;margin:16px auto 24px;padding:0;color:#fff;text-align:left}
+#mailing-list.home-signup{width:min(780px,calc(100% - 32px));margin:0 auto 32px}
+#mailing-list .hod-signup-panel{background:#080808;border:4px solid #fff;border-radius:15px;padding:clamp(15px,3vw,24px);box-shadow:0 4px 0 #0007}
+#mailing-list h2{color:#fff;font:400 clamp(25px,4vw,34px)/1.1 'Lilita One',Georgia,serif;margin:0 0 12px;text-align:left;letter-spacing:normal}
+#mailing-list .hod-signup-fields{display:flex;align-items:flex-end;gap:10px}
+#mailing-list .mc-field-group{flex:1;min-width:0}
+#mailing-list label{display:block;font:700 14px/1.3 Arial,sans-serif;margin:0 0 6px}
+#mailing-list input[type=email]{box-sizing:border-box;display:block;width:100%;min-height:51px;background:#fff;color:#111;border:2px solid #fff;border-radius:9px;padding:12px;font:16px Arial,sans-serif}
+#mailing-list input[type=submit]{box-sizing:border-box;min-height:51px;background:#d32635;border:3px solid #fff;border-radius:10px;color:#fff;font:400 23px/1.1 'Lilita One',Georgia,serif;padding:10px 24px;cursor:pointer}
+#mailing-list input:focus-visible,#mailing-list a:focus-visible{outline:3px solid #ffe600;outline-offset:3px}
+#mailing-list .hod-signup-consent{color:#ddd;font:14px/1.5 Arial,sans-serif;margin:10px 0 0}
+#mailing-list a{color:#ffe600;text-decoration:underline}
+#mailing-list .response,#mailing-list .mce_inline_error{margin:8px 0;font:700 14px/1.4 Arial,sans-serif;color:#ffe600;overflow-wrap:anywhere}
+#mailing-list #mce-success-response{color:#fff}
+@media(max-width:420px){#mailing-list .hod-signup-panel{border-width:3px;padding:14px}#mailing-list .hod-signup-fields{flex-direction:column;align-items:stretch}#mailing-list input[type=submit]{width:100%}}
+</style>
 </head>
 <body>
 <header>
@@ -569,6 +586,36 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p><a class="button" href="/Whitstable/">CHECK DATES &amp; PRICES</a> <a class="text-link" href="terms.html">READ BOOKING TERMS</a></p>
   </div></section>
 
+
+<section id="mailing-list" class="home-signup" aria-labelledby="hod-signup-title">
+  <div class="hod-signup-panel" id="mc_embed_shell">
+    <div id="mc_embed_signup">
+      <h2 id="hod-signup-title">HOUSE OF DECEIT UPDATES</h2>
+      <form action="https://rebelbingo.us3.list-manage.com/subscribe/post?u=99fc9ebb8f8951c6965122cd1&amp;id=f532166b30&amp;f_id=00f032e2f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" rel="noopener">
+        <div id="mc_embed_signup_scroll">
+          <div class="hod-signup-fields">
+            <div class="mc-field-group">
+              <label for="mce-EMAIL">Email address</label>
+              <input type="email" name="EMAIL" class="required email" id="mce-EMAIL" required autocomplete="email" placeholder="Email address">
+            </div>
+            <input type="submit" name="subscribe" id="mc-embedded-subscribe" value="SIGN UP">
+          </div>
+          <input type="hidden" name="tags" value="10770598">
+          <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_99fc9ebb8f8951c6965122cd1_f532166b30" tabindex="-1" value=""></div>
+          <div id="mce-responses">
+            <div class="response" id="mce-error-response" style="display:none" role="alert"></div>
+            <div class="response" id="mce-success-response" style="display:none" role="status"></div>
+          </div>
+        </div>
+      </form>
+      <p class="hod-signup-consent">Sign up for House of Deceit news and offers. Unsubscribe at any time. <a href="/privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</section>
+<script src="https://s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
+<script>
+if(window.jQuery){(function($){window.fnames=new Array();window.ftypes=new Array();fnames[0]='EMAIL';ftypes[0]='email';}(jQuery));var $mcj=jQuery.noConflict(true);}
+</script>
 </main>
 <footer><div class="wrap foot"><div><strong>House of Deceit</strong><br>59 Northwood Road, Whitstable, Kent, CT5 2HA<br><a href="mailto:house@houseofdeceit.com">house@houseofdeceit.com</a><br><small>Independent experience; not affiliated with or endorsed by The Traitors or the BBC.</small></div><div><a href="guides.html">Guides</a><br><a href="unique-group-experiences-uk.html">Unique group experiences</a><br><a href="traitors-weekend-uk.html">Traitors weekend UK</a><br><a href="traitors-hen-party.html">Hen parties</a><br><a href="traitors-birthday-weekend.html">Birthday weekends</a><br><a href="terms.html">Booking terms</a><br><a href="privacy.html">Privacy</a><br><a href="/Whitstable/">Check dates</a></div></div></footer>
 <script>
