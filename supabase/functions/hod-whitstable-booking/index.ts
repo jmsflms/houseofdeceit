@@ -198,7 +198,7 @@ Deno.serve(async(req)=>{
       mode:"payment",line_items:[{price:prices[r.unit_pence],quantity:1}],
       customer_creation:"always",client_reference_id:r.id,
       metadata:{system:marker,booking_id:r.id,start_date:r.start_date},
-      payment_intent_data:{metadata:{system:marker,booking_id:r.id,start_date:r.start_date}},
+      payment_intent_data:{description:"House of Deceit – Whitstable – "+formatDate(r.start_date)+" – booking deposit",metadata:{system:marker,booking_id:r.id,start_date:r.start_date}},
       automatic_tax:{enabled:false},adaptive_pricing:{enabled:false},
       integration_identifier:"hod-whitstable-qzmxkptv",
       expires_at:Math.floor(Date.parse(r.checkout_expires_at)/1000),
