@@ -480,15 +480,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:420px){#mailing-list .hod-signup-panel{border-width:3px;padding:14px}#mailing-list .hod-signup-fields{flex-direction:column;align-items:stretch}#mailing-list input[type=submit]{width:100%}}
 </style>
 <script src="/meta-tracking.js?v=20261222-live" defer></script>
-<style id="hod-headline-rotation-style">
-.hero-copy .hod-headline-rotator{position:relative;width:min(900px,calc(100% - 32px));margin:0 auto 14px max(16px,calc((100% - var(--max))/2))}
-.hero-copy h1.hod-rotating-headline{width:100%;max-width:none;margin:0;font-size:clamp(1.6rem,7vw,5.6rem);line-height:1.08}
-.hod-headline-fixed{display:block;white-space:nowrap}
-.hod-headline-changing{display:block;margin-top:.1em;padding-right:34px;font-size:clamp(1rem,4.9vw,3.5rem);line-height:1.15;white-space:nowrap;min-height:1.15em}
-#hod-hero-rotation-toggle{position:absolute;bottom:0;right:0;display:grid;place-items:center;width:27px;height:27px;border:1px solid #fff8;border-radius:50%;background:#080808c9;color:#fff;font:700 13px Arial,sans-serif;cursor:pointer;padding:0}
-#hod-hero-rotation-toggle[hidden]{display:none}
-#hod-hero-rotation-toggle:focus-visible{outline:2px solid #ffe600;outline-offset:3px}
-</style>
 </head>
 <body>
 <header>
@@ -516,10 +507,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     
     <div class="hero-copy">
       <div class="wrap">
-        <div class="hod-headline-rotator">
-          <h1 class="hod-rotating-headline" aria-label="Real life Traitors experience"><span class="hod-headline-fixed">Real life <span class="headline-red">TRAITORS</span></span><span class="hod-headline-changing headline-red" id="hod-hero-word" aria-hidden="true">Experience</span></h1>
-          <button type="button" id="hod-hero-rotation-toggle" aria-label="Pause changing headline" title="Pause changing headline" hidden>Ⅱ</button>
-        </div>
+        <h1 aria-label="Real life Traitors experience">Real life <span class="headline-red">TRAITORS <span id="hod-hero-word" role="button" tabindex="0" aria-label="Pause changing headline" title="Pause changing headline">Experience</span></span></h1>
         <div class="triple-carousel photo-carousel" aria-label="Photos and guest reviews"><div class="triple-track"><img src="assets/event-photos/event40.png" alt="House of Deceit weekend"><img src="assets/event-photos/event58.png" alt="House of Deceit weekend"><img src="assets/event-photos/event60.png" alt="House of Deceit weekend"></div><button type="button" class="triple-prev" aria-label="Previous three">‹</button><button type="button" class="triple-next" aria-label="Next three">›</button></div><div class="triple-carousel booking-carousel" aria-label="Book a location"><div class="triple-track"><a href="/Whitstable/">Book<br>Whitstable<small>1hr from London</small></a><span aria-disabled="true">Book<br>Bristol<small>(coming soon)</small></span><span aria-disabled="true">Book<br>New York<small>(coming soon)</small></span></div><button type="button" class="triple-prev" aria-label="Previous three">‹</button><button type="button" class="triple-next" aria-label="Next three">›</button></div>
         <div class="review-action"><a class="button" href="https://share.google/vQ7LqozxHBS2ZND36" target="_blank" rel="noopener">READ GOOGLE REVIEWS</a><a class="button" href="https://g.page/r/CffffzAmKCXsEAI/review" target="_blank" rel="noopener">LEAVE A GOOGLE REVIEW</a></div>
       </div>
@@ -729,14 +717,15 @@ show(0);toggleLabel();schedule();
 (function(){
   const words=["Experience","Staycation","Mini-break","Hen Party","Birthday Party","Family Celebration","Uni Reunion","Friends Trip","Immersive Game","Playcation","Stay and Play","Stag Party","Hen Weekend","Birthday Weekend","Weekend Away","Group Getaway","Group Experience","Activity Break","Escape Weekend","Murder Mystery Weekend","Social Deduction Game","Immersive Adventure","Interactive Game","Strategy Game","Team Building","Corporate Retreat","Company Away Day","Work Social","Family Reunion","School Reunion","Girls' Weekend","Boys' Weekend","Group Holiday","Coastal Escape","Seaside Break","House Party","Weekend Adventure","Celebration Weekend","Christmas Party","Gaming Retreat"];
   const word=document.getElementById('hod-hero-word');
-  const toggle=document.getElementById('hod-hero-rotation-toggle');
-  if(!word||!toggle)return;
+  if(!word)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let index=0,timer=null,paused=false;
   function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
   function start(){stop();if(!paused&&!document.hidden&&!reduced.matches){timer=setInterval(function(){index=(index+1)%words.length;word.textContent=words[index];},500);}}
-  function update(){toggle.hidden=reduced.matches;toggle.textContent=paused?'▶':'Ⅱ';const label=paused?'Play changing headline':'Pause changing headline';toggle.setAttribute('aria-label',label);toggle.title=label;if(reduced.matches){stop();index=0;word.textContent=words[0];}else start();}
-  toggle.addEventListener('click',function(){paused=!paused;update();});
+  function update(){if(reduced.matches){stop();index=0;word.textContent=words[0];word.removeAttribute('role');word.removeAttribute('tabindex');word.removeAttribute('aria-label');word.removeAttribute('title');}else{const label=paused?'Play changing headline':'Pause changing headline';word.setAttribute('role','button');word.setAttribute('tabindex','0');word.setAttribute('aria-label',label);word.title=label;start();}}
+  function toggle(){if(!reduced.matches){paused=!paused;update();}}
+  word.addEventListener('click',toggle);
+  word.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
   document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
   if(reduced.addEventListener)reduced.addEventListener('change',update);
   update();
