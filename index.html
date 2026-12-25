@@ -485,6 +485,27 @@ footer .producer-credits{margin-top:24px;font-size:13px;line-height:1.5;color:va
 <style id="hod-hero-word-style">
 #hod-hero-word{display:block;width:100%;height:1.12em;line-height:1.12;white-space:nowrap;overflow:hidden;color:var(--gold);font-size:min(.8em,5vw);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
+<style id="hod-schedule-flip-style">
+#experience .schedule{gap:7px}
+#experience .schedule-row{grid-template-columns:108px minmax(0,1fr);gap:12px;align-items:center}
+#experience .schedule-time{white-space:normal;line-height:1.25}
+#experience .schedule-flip{display:block;width:100%;min-width:0;min-height:44px;padding:0;border:0;background:transparent;perspective:1000px;cursor:pointer;text-align:center;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#experience .schedule-flip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#experience .schedule-flip-inner{display:block;position:relative;width:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+#experience .schedule-face{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;min-width:0;padding:10px 14px;border-radius:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#fff;overflow-wrap:anywhere}
+#experience .schedule-front{position:relative;background:var(--red);font-weight:900;font-size:clamp(.78rem,1.5vw,.96rem);line-height:1.2;transform:rotateY(0deg)}
+#experience .schedule-back{position:absolute;inset:0;overflow:hidden;transform:rotateY(180deg);background:#961823;font-weight:400;font-size:clamp(.88rem,1.5vw,1rem);line-height:1.42;text-align:left;justify-content:flex-start}
+#experience .schedule-flip[aria-expanded="true"] .schedule-flip-inner{transform:rotateY(180deg)}
+#experience .schedule-flip[aria-expanded="true"] .schedule-front{position:absolute;inset:0}
+#experience .schedule-flip[aria-expanded="true"] .schedule-back{position:relative;inset:auto;overflow:visible;padding:12px 14px}
+@media(max-width:520px){
+#experience .schedule-row{grid-template-columns:82px minmax(0,1fr);gap:8px}
+#experience .schedule-time{font-size:.94rem}
+#experience .schedule-face{padding:10px 9px}
+#experience .schedule-flip[aria-expanded="true"] .schedule-back{padding:11px 10px}
+}
+@media(prefers-reduced-motion:reduce){#experience .schedule-flip-inner{transition:none}}
+</style>
 </head>
 <body>
 <header>
@@ -547,29 +568,46 @@ footer .producer-credits{margin-top:24px;font-size:13px;line-height:1.5;color:va
         <section class="day-card">
           <h3>NIGHT 1</h3>
           <div class="schedule">
-            <div class="schedule-row"><span class="schedule-time">4pm</span><span>Check-in opens</span></div>
-            <div class="schedule-row"><span class="schedule-time">8pm</span><span>Roll Call, roles assigned, pizzas arrive</span></div>
-            <div class="schedule-row"><span class="schedule-time">9pm</span><span>The first murder</span></div>
-            <div class="schedule-row"><span class="schedule-time">10pm</span><span>The first trial &amp; execution</span></div>
-            <div class="schedule-row"><span class="schedule-time">11pm</span><span>Latecomers’ punishment &amp; catch-up</span></div>
+            <div class="schedule-row"><span class="schedule-time">4pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Check In Opens" aria-controls="schedule-back-1"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">CHECK IN OPENS</span><span class="schedule-face schedule-back" id="schedule-back-1" aria-hidden="true">Guests can access the property from 4pm. Settle in, choose your rooms and make yourselves at home.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">8pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Roll Call" aria-controls="schedule-back-2"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">ROLL CALL</span><span class="schedule-face schedule-back" id="schedule-back-2" aria-hidden="true">We hope to have everyone here by 8pm, but the game is designed to accommodate early birds and latecomers. Find out your secret role.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">8:05pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Pizzas Arrive" aria-controls="schedule-back-3"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">PIZZAS ARRIVE</span><span class="schedule-face schedule-back" id="schedule-back-3" aria-hidden="true">Pizzas from Whitstable’s Woodfired Kitchen arrive. Your first evening’s pizzas are included in your stay.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">8:10pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Confessionals" aria-controls="schedule-back-4"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">CONFESSIONALS</span><span class="schedule-face schedule-back" id="schedule-back-4" aria-hidden="true">Record a video interview in the diary room. Who do you trust? Who do you suspect?</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">9pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Murder" aria-controls="schedule-back-5"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">MURDER</span><span class="schedule-face schedule-back" id="schedule-back-5" aria-hidden="true">One of your friends is revealed to have been murdered by the Killers. The victim is out of the voting, but not out of the weekend.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">10pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Vote" aria-controls="schedule-back-6"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">VOTE</span><span class="schedule-face schedule-back" id="schedule-back-6" aria-hidden="true">Just like in The Traitors, sit around a table, discuss your suspicions and vote to execute a suspected Killer.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">11pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Free Time" aria-controls="schedule-back-7"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">FREE TIME</span><span class="schedule-face schedule-back" id="schedule-back-7" aria-hidden="true">Interrogate the others, plot your next move or simply have fun with your friends. Latecomers can catch up with the game.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">12am</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Bedtime" aria-controls="schedule-back-8"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">BEDTIME</span><span class="schedule-face schedule-back" id="schedule-back-8" aria-hidden="true">Retire to your room. The house has five en-suite bedrooms and additional private sleeping rooms without en-suite bathrooms.</span></span></button></div>
           </div>
-          <div class="feature-row countdown-row"><a class="button" href="countdown/">COUNTDOWN</a><p></p></div>
         </section>
         <section class="day-card">
           <h3>DAY 2</h3>
           <div class="schedule">
-            <div class="schedule-row"><span class="schedule-time">Every 2 hrs</span><span>Murder committed</span></div>
-            <div class="schedule-row"><span class="schedule-time">Every 2 hrs</span><span>Trial &amp; execution</span></div>
-            <div class="schedule-row"><span class="schedule-time">7pm</span><span>The ritual of the Pact of Three begins</span></div>
-            <div class="schedule-row"><span class="schedule-time">9pm</span><span>The Pact of Three is formed in blood</span></div>
-          </div>
-          <div class="feature-list">
-            <div class="feature-row"><a class="button placeholder-link" href="#" aria-disabled="true" onclick="return false">LEADERBOARD</a><p>Competing in challenges creates advantages &amp; exposes motive.</p></div>
-            <div class="feature-row"><a class="button" href="hunt/">TREASURE HUNT</a><p>Follow the clues. Watch your enemies closely.</p></div>
-            <div class="feature-row"><a class="button placeholder-link" href="#" aria-disabled="true" onclick="return false">SECRET MESSAGES</a><p>Information, disinformation &amp; clues.</p></div>
+            <div class="schedule-row"><span class="schedule-time">Morning</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Breakfast" aria-controls="schedule-back-9"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">BREAKFAST</span><span class="schedule-face schedule-back" id="schedule-back-9" aria-hidden="true">Make breakfast together in the large, well-equipped kitchen or head into Whitstable. Meals after the arrival pizzas are self-catered.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">Every 2 hrs</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Murder" aria-controls="schedule-back-10"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">MURDER</span><span class="schedule-face schedule-back" id="schedule-back-10" aria-hidden="true">Murders normally happen every few hours, typically around 11am, 2pm and 5pm. The live countdown tells you when the next murder will happen.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">Every 2 hrs</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Vote" aria-controls="schedule-back-11"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">VOTE</span><span class="schedule-face schedule-back" id="schedule-back-11" aria-hidden="true">Discuss the evidence and vote out a suspect at each trial. These are normally around 12:30pm, 3:30pm and 6:30pm. The house sets the exact timings.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">All day</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Roll Calls" aria-controls="schedule-back-12"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">ROLL CALLS</span><span class="schedule-face schedule-back" id="schedule-back-12" aria-hidden="true">Keep an eye on the countdown. Everyone must attend when a roll call is announced. Points are deducted for being late.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">All day</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Games &amp; Challenges" aria-controls="schedule-back-13"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">GAMES &amp; CHALLENGES</span><span class="schedule-face schedule-back" id="schedule-back-13" aria-hidden="true">Take part in games around the house, such as life drawing, indoor badminton and other challenges. Earn points for your efforts.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">All day</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Leaderboard" aria-controls="schedule-back-14"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">LEADERBOARD</span><span class="schedule-face schedule-back" id="schedule-back-14" aria-hidden="true">Living and deceased players compete on the same leaderboard. Report your own scores. Lying about your score is not punishable. Getting caught is.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">All day</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Immunity" aria-controls="schedule-back-15"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">IMMUNITY</span><span class="schedule-face schedule-back" id="schedule-back-15" aria-hidden="true">At certain times, the person at the top of the leaderboard earns immunity from the next murder or trial. A deceased player can block a living player from winning immunity.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">If you die</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="The Deceased" aria-controls="schedule-back-16"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">THE DECEASED</span><span class="schedule-face schedule-back" id="schedule-back-16" aria-hidden="true">Murdered or executed players can’t vote in trials or commit murders, but can still investigate, influence players, play games and earn points.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">All day</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Anonymous Whispers" aria-controls="schedule-back-17"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">ANONYMOUS WHISPERS</span><span class="schedule-face schedule-back" id="schedule-back-17" aria-hidden="true">Send and receive anonymous messages. Share clues, cast doubt, spread misinformation and see what your friends make of it.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">All day</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Theories" aria-controls="schedule-back-18"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">THEORIES</span><span class="schedule-face schedule-back" id="schedule-back-18" aria-hidden="true">Record your theories about who the Killers are and listen to what your friends think. Compare evidence, suspicions and increasingly elaborate explanations.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">Afternoon</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Treasure Hunt" aria-controls="schedule-back-19"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">TREASURE HUNT</span><span class="schedule-face schedule-back" id="schedule-back-19" aria-hidden="true">Follow clues around Whitstable, on your own or in a team. The first to finish earns immunity for one player from the next murder or trial. Taking part is optional.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">Afternoon</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Visit Whitstable" aria-controls="schedule-back-20"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">VISIT WHITSTABLE</span><span class="schedule-face schedule-back" id="schedule-back-20" aria-hidden="true">Explore the harbour, beach, independent shops, oyster bars and pubs. You have time between game events to enjoy the town.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">Between games</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Hot Tub" aria-controls="schedule-back-21"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">HOT TUB</span><span class="schedule-face schedule-back" id="schedule-back-21" aria-hidden="true">Relax in the private hot tub, compare notes with friends and quietly plot your next move.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">Between games</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Enjoy the House" aria-controls="schedule-back-22"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">ENJOY THE HOUSE</span><span class="schedule-face schedule-back" id="schedule-back-22" aria-hidden="true">Exclusive use of the house gives you space to relax in the garden, watch something in the cinema room, play table football or make music in the games room.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">Evening</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Dinner" aria-controls="schedule-back-23"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">DINNER</span><span class="schedule-face schedule-back" id="schedule-back-23" aria-hidden="true">Cook for your group in the large kitchen, get a takeaway or make your own plans for food between game events.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">7pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Pact of Three" aria-controls="schedule-back-24"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">PACT OF THREE</span><span class="schedule-face schedule-back" id="schedule-back-24" aria-hidden="true">When five living players remain, murders and trials pause until the final phase. The remaining players must agree on three people they believe are innocent.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">9pm</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Final Reveal" aria-controls="schedule-back-25"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">FINAL REVEAL</span><span class="schedule-face schedule-back" id="schedule-back-25" aria-hidden="true">Discover which team wins. If the Pact contains exactly one Killer, or no Pact is agreed by 9pm, the Killers win. If all three are Innocents or two or more are Killers, the Innocents win.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">Afterwards</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Free Time" aria-controls="schedule-back-26"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">FREE TIME</span><span class="schedule-face schedule-back" id="schedule-back-26" aria-hidden="true">The game is over. Celebrate the winners, reveal your secrets, enjoy the house and laugh about everything that happened.</span></span></button></div>
           </div>
         </section>
-        <section class="day-card"><h3>DAY 3</h3><p class="rules-note">The losing team, Killers or Innocents, faces its punishment. You are then free to leave.</p></section>
+        <section class="day-card">
+          <h3>DAY 3</h3>
+          <div class="schedule">
+            <div class="schedule-row"><span class="schedule-time">Morning</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Final Forfeit" aria-controls="schedule-back-27"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">FINAL FORFEIT</span><span class="schedule-face schedule-back" id="schedule-back-27" aria-hidden="true">The losing team faces its punishment. The last-placed player on the leaderboard and anyone who has not participated in scoring also face the final forfeit.</span></span></button></div>
+            <div class="schedule-row"><span class="schedule-time">11am</span><button type="button" class="button schedule-flip" aria-expanded="false" aria-label="Check Out" aria-controls="schedule-back-28"><span class="schedule-flip-inner"><span class="schedule-face schedule-front" aria-hidden="true">CHECK OUT</span><span class="schedule-face schedule-back" id="schedule-back-28" aria-hidden="true">Time to say goodbye, head home or spend the rest of the day by the sea.</span></span></button></div>
+          </div>
+        </section>
       </div>
       
     </div>
@@ -757,6 +795,21 @@ show(0);toggleLabel();schedule();
   document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
   if(reduced.addEventListener)reduced.addEventListener('change',update);
   update();
+})();
+</script>
+<script id="hod-schedule-flip-script">
+(()=>{'use strict';
+ const schedule=document.getElementById('experience');if(!schedule)return;
+ schedule.querySelectorAll('.schedule-flip').forEach(button=>{
+  const back=document.getElementById(button.getAttribute('aria-controls'));
+  button.addEventListener('click',()=>{
+   const open=button.getAttribute('aria-expanded')!=='true';
+   button.setAttribute('aria-expanded',String(open));
+   back.setAttribute('aria-hidden',String(!open));
+   if(open)button.setAttribute('aria-describedby',back.id);
+   else button.removeAttribute('aria-describedby');
+  });
+ });
 })();
 </script>
 </body>
