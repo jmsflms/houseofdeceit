@@ -480,6 +480,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:420px){#mailing-list .hod-signup-panel{border-width:3px;padding:14px}#mailing-list .hod-signup-fields{flex-direction:column;align-items:stretch}#mailing-list input[type=submit]{width:100%}}
 </style>
 <script src="/meta-tracking.js?v=20261222-live" defer></script>
+<style id="hod-hero-word-style">
+#hod-hero-word{display:block;width:100%;height:1.12em;line-height:1.12;white-space:nowrap;overflow:hidden;color:var(--gold);font-size:min(.8em,5vw);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+</style>
 </head>
 <body>
 <header>
@@ -507,7 +510,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     
     <div class="hero-copy">
       <div class="wrap">
-        <h1 aria-label="Real life Traitors experience">Real life <span class="headline-red">TRAITORS <span id="hod-hero-word" role="button" tabindex="0" aria-label="Pause changing headline" title="Pause changing headline">Experience</span></span></h1>
+        <h1 aria-label="Real life Traitors experience">Real life <span class="headline-red">TRAITORS</span> <span id="hod-hero-word" role="button" tabindex="0" aria-label="Pause changing headline" title="Pause changing headline">Experience</span></h1>
         <div class="triple-carousel photo-carousel" aria-label="Photos and guest reviews"><div class="triple-track"><img src="assets/event-photos/event40.png" alt="House of Deceit weekend"><img src="assets/event-photos/event58.png" alt="House of Deceit weekend"><img src="assets/event-photos/event60.png" alt="House of Deceit weekend"></div><button type="button" class="triple-prev" aria-label="Previous three">‹</button><button type="button" class="triple-next" aria-label="Next three">›</button></div><div class="triple-carousel booking-carousel" aria-label="Book a location"><div class="triple-track"><a href="/Whitstable/">Book<br>Whitstable<small>1hr from London</small></a><span aria-disabled="true">Book<br>Bristol<small>(coming soon)</small></span><span aria-disabled="true">Book<br>New York<small>(coming soon)</small></span></div><button type="button" class="triple-prev" aria-label="Previous three">‹</button><button type="button" class="triple-next" aria-label="Next three">›</button></div>
         <div class="review-action"><a class="button" href="https://share.google/vQ7LqozxHBS2ZND36" target="_blank" rel="noopener">READ GOOGLE REVIEWS</a><a class="button" href="https://g.page/r/CffffzAmKCXsEAI/review" target="_blank" rel="noopener">LEAVE A GOOGLE REVIEW</a></div>
       </div>
@@ -718,6 +721,27 @@ show(0);toggleLabel();schedule();
   const words=["Experience","Staycation","Mini-break","Hen Party","Birthday Party","Family Celebration","Uni Reunion","Friends Trip","Immersive Game","Playcation","Stay and Play","Stag Party","Hen Weekend","Birthday Weekend","Weekend Away","Group Getaway","Group Experience","Activity Break","Escape Weekend","Murder Mystery Weekend","Social Deduction Game","Immersive Adventure","Interactive Game","Strategy Game","Team Building","Corporate Retreat","Company Away Day","Work Social","Family Reunion","School Reunion","Girls' Weekend","Boys' Weekend","Group Holiday","Coastal Escape","Seaside Break","House Party","Weekend Adventure","Celebration Weekend","Christmas Party","Gaming Retreat"];
   const word=document.getElementById('hod-hero-word');
   if(!word)return;
+  const headline=word.closest('h1');
+  let fittedWidth=-1,fittedHeadlineSize=-1;
+  function fitWords(force){
+    if(!headline)return;
+    const available=word.clientWidth;
+    const headingSize=parseFloat(getComputedStyle(headline).fontSize);
+    if(!available||!headingSize||(!force&&available===fittedWidth&&headingSize===fittedHeadlineSize))return;
+    fittedWidth=available;fittedHeadlineSize=headingSize;
+    const measure=document.createElement('span');
+    measure.setAttribute('aria-hidden','true');
+    measure.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden;display:inline-block;width:max-content;white-space:nowrap;font-size:100px;line-height:1;pointer-events:none;-webkit-text-size-adjust:100%;text-size-adjust:100%';
+    headline.appendChild(measure);
+    let longest=0;
+    for(const phrase of words){measure.textContent=phrase;longest=Math.max(longest,measure.getBoundingClientRect().width);}
+    measure.remove();
+    if(longest>0)word.style.fontSize=(Math.floor(Math.min(headingSize*.8,available*.97*100/longest)*10)/10)+'px';
+  }
+  fitWords(true);
+  window.addEventListener('resize',function(){fitWords(false);},{passive:true});
+  if(typeof ResizeObserver!=='undefined'&&headline)new ResizeObserver(function(){fitWords(false);}).observe(headline);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitWords(true);});
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let index=0,timer=null,paused=false;
   function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
