@@ -529,6 +529,40 @@ footer .producer-credits{margin-top:24px;font-size:13px;line-height:1.5;color:va
 .hero-enquire-button:focus-visible,.hero-enquiry-copy a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:760px){.hero-enquiry{width:100%;margin-top:16px;gap:12px}.hero-enquire-button{flex-basis:76px;width:76px;border-width:3px;font-size:17px}}
 </style>
+<style id="hod-hero-offers-style">
+.hero-heading-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(10px,2vw,28px);width:min(var(--max),calc(100% - 32px));margin:0 auto 14px}
+.hero-copy .hero-heading-row h1{width:auto;min-width:0;max-width:none;margin:0}
+.hod-hero-offers{justify-self:end;min-width:0;position:relative;z-index:4}
+.hod-offers-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(104px,13vw,145px);aspect-ratio:1;padding:5px;transform:rotate(5deg);background:#7925AD;border:4px solid #ffdf38;border-radius:16%;color:#ffdf38;box-shadow:0 5px 0 #481368,0 9px 15px #0009;text-shadow:1px 2px 1px #481368;font:400 clamp(18px,2.3vw,29px)/1.04 'Lilita One','Cooper Black',Georgia,serif;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hod-offers-tile:hover{transform:rotate(2deg) scale(1.045)}
+.hod-offers-tile[hidden],.hod-offers-panel[hidden]{display:none!important}
+.hero-heading-row.is-offers-open{grid-template-columns:minmax(0,1fr) minmax(275px,340px);align-items:start}
+.hero-heading-row.is-offers-open .hod-hero-offers{width:100%;max-width:340px}
+.hod-offers-panel{position:relative;width:100%;padding:18px 14px 15px;background:#7925AD;color:white;border:3px solid #ffdf38;border-radius:15px;box-shadow:0 5px 0 #481368,0 12px 22px #000a;transform-origin:right center;animation:hod-offers-open .36s cubic-bezier(.2,.7,.2,1) both;text-align:left}
+@keyframes hod-offers-open{from{opacity:.35;transform:perspective(700px) rotateY(-75deg) scale(.65)}to{opacity:1;transform:perspective(700px) rotateY(0) scale(1)}}
+@keyframes hod-offers-close{from{opacity:.4;transform:perspective(700px) rotateY(70deg) scale(.75)}to{opacity:1;transform:perspective(700px) rotateY(0) rotate(5deg) scale(1)}}
+.hod-hero-offers.has-closed .hod-offers-tile{animation:hod-offers-close .24s ease-out both}
+.hod-offers-close{position:absolute;right:5px;top:5px;border:0;border-radius:50%;background:#481368;color:#fff;width:35px;height:35px;font:400 27px/1 Arial;cursor:pointer;padding:0}
+.hod-offers-headline{display:block;margin:0 31px 13px 0;color:#fff;font:400 clamp(20px,3.6vw,25px)/1.12 'Lilita One','Cooper Black',Georgia,serif}
+.hod-offers-form{display:grid;gap:10px;margin:0}
+.hod-offers-email{width:100%;min-width:0;min-height:45px;padding:10px 11px;background:#fff;color:#111;border:2px solid white;border-radius:8px;font:16px/1.2 Arial,sans-serif}
+.hod-offers-consent{display:flex;align-items:flex-start;gap:9px;font:400 13px/1.4 Arial,sans-serif;color:white;cursor:pointer}
+.hod-offers-consent input{width:19px;height:19px;flex:0 0 19px;margin:1px 0 0;accent-color:#ffe600;cursor:pointer}
+.hod-offers-privacy{color:#ffe600;font:400 12px/1.3 Arial,sans-serif;text-decoration:underline}
+.hod-offers-submit{width:100%;min-height:43px;background:#ffe600;border:2px solid #ffdf38;border-radius:9px;color:#241331;font:400 20px/1.06 'Lilita One',Georgia,serif;cursor:pointer;padding:8px}
+.hod-offers-tile:focus-visible,.hod-offers-panel button:focus-visible,.hod-offers-panel input:focus-visible,.hod-offers-panel a:focus-visible{outline:3px solid white;outline-offset:3px}
+.hod-offers-form .hod-offers-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){
+.hero-heading-row{width:100%;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:14px}
+.hero-copy .hero-heading-row h1{font-size:clamp(1.9rem,10.8vw,2.7rem)}
+.hero-heading-row .headline-red{display:block}
+.hod-offers-tile{width:clamp(74px,24vw,105px);border-width:3px;font-size:clamp(14px,4.25vw,21px)}
+.hero-heading-row.is-offers-open{grid-template-columns:minmax(0,1fr)}
+.hero-heading-row.is-offers-open .hod-hero-offers{width:100%;max-width:360px;justify-self:end}
+.hod-offers-panel{padding:16px 13px 14px}
+}
+@media(prefers-reduced-motion:reduce){.hod-offers-panel,.hod-hero-offers.has-closed .hod-offers-tile{animation:none}.hod-offers-tile:hover{transform:rotate(5deg)}}
+</style>
 </head>
 <body>
 <header>
@@ -556,7 +590,25 @@ footer .producer-credits{margin-top:24px;font-size:13px;line-height:1.5;color:va
     
     <div class="hero-copy">
       <div class="wrap">
+        <div class="hero-heading-row" id="hod-hero-heading-row">
         <h1 aria-label="Real life Traitors experience">Real life <span class="headline-red">TRAITORS</span> <span id="hod-hero-word" role="button" tabindex="0" aria-label="Pause changing headline" title="Pause changing headline">Experience</span></h1>
+          <div class="hod-hero-offers" id="hod-hero-offers">
+            <button class="hod-offers-tile" id="hod-offers-toggle" type="button" aria-controls="hod-offers-panel" aria-expanded="false">OFFERS &amp;<br>INVITES</button>
+            <div class="hod-offers-panel" id="hod-offers-panel" hidden role="region" aria-labelledby="hod-offers-title">
+              <button type="button" class="hod-offers-close" aria-label="Close offers and invites">×</button>
+              <strong class="hod-offers-headline" id="hod-offers-title">You’re on my suspect list, now get on my mailing list.</strong>
+              <form class="hod-offers-form" action="https://rebelbingo.us3.list-manage.com/subscribe/post?u=99fc9ebb8f8951c6965122cd1&amp;id=f532166b30&amp;f_id=00f032e2f0" method="post" target="_blank" rel="noopener">
+                <label class="hod-offers-label" for="hod-offers-email">Email address</label>
+                <input class="hod-offers-email" id="hod-offers-email" type="email" name="EMAIL" placeholder="name@email.com" autocomplete="email" required>
+                <label class="hod-offers-consent"><input type="checkbox" required><span>I agree to receive House of Deceit news, offers and invitations by email. I can unsubscribe at any time.</span></label>
+                <a class="hod-offers-privacy" href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
+                <input type="hidden" name="tags" value="10770598">
+                <div aria-hidden="true" style="position:absolute;left:-5000px;width:1px;overflow:hidden"><input type="text" name="b_99fc9ebb8f8951c6965122cd1_f532166b30" tabindex="-1" value="" autocomplete="off"></div>
+                <button class="hod-offers-submit" type="submit" name="subscribe" value="SIGN UP">COUNT ME IN</button>
+              </form>
+            </div>
+          </div>
+        </div>
         <div class="triple-carousel photo-carousel" aria-label="Photos and guest reviews"><div class="triple-track"><img src="assets/event-photos/event40.png" alt="House of Deceit weekend"><img src="assets/event-photos/event58.png" alt="House of Deceit weekend"><img src="assets/event-photos/event60.png" alt="House of Deceit weekend"></div><button type="button" class="triple-prev" aria-label="Previous three">‹</button><button type="button" class="triple-next" aria-label="Next three">›</button></div><div class="triple-carousel booking-carousel" aria-label="Book a location"><div class="triple-track"><a href="/Whitstable/">Book<br>Whitstable<small>1hr from London</small></a><span aria-disabled="true">Book<br>Bristol<small>(coming soon)</small></span><span aria-disabled="true">Book<br>New York<small>(coming soon)</small></span></div><button type="button" class="triple-prev" aria-label="Previous three">‹</button><button type="button" class="triple-next" aria-label="Next three">›</button></div>
         <div class="review-action"><a class="button" href="https://share.google/vQ7LqozxHBS2ZND36" target="_blank" rel="noopener">READ GOOGLE REVIEWS</a><a class="button" href="https://g.page/r/CffffzAmKCXsEAI/review" target="_blank" rel="noopener">LEAVE A GOOGLE REVIEW</a></div>
         <div class="hero-enquiry"><a class="hero-enquire-button" href="https://wa.me/17259105068?text=Hi!%20I'd%20like%20to%20enquire%20about%20House%20of%20Deceit." target="_blank" rel="noopener" aria-label="Enquire via WhatsApp">Enquire</a><div class="hero-enquiry-copy"><p>Questions, partnerships and other queries? WhatsApp or <a href="mailto:house@houseofdeceit.com">email us!</a></p><a class="hero-enquiry-email" href="mailto:house@houseofdeceit.com">house@houseofdeceit.com</a></div></div>
@@ -835,6 +887,26 @@ show(0);toggleLabel();schedule();
    else button.removeAttribute('aria-describedby');
   });
  });
+})();
+</script>
+<script id="hod-hero-offers-script">
+(()=>{'use strict';
+ const row=document.getElementById('hod-hero-heading-row');
+ const card=document.getElementById('hod-hero-offers');
+ const toggle=document.getElementById('hod-offers-toggle');
+ const panel=document.getElementById('hod-offers-panel');
+ const email=document.getElementById('hod-offers-email');
+ const close=panel.querySelector('.hod-offers-close');
+ function setOpen(open){
+  card.classList.toggle('has-closed',!open);
+  row.classList.toggle('is-offers-open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+  panel.hidden=!open;toggle.hidden=open;
+  if(open)email.focus({preventScroll:true});else toggle.focus({preventScroll:true});
+ }
+ toggle.addEventListener('click',()=>setOpen(true));
+ close.addEventListener('click',()=>setOpen(false));
+ card.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setOpen(false)}});
 })();
 </script>
 </body>
