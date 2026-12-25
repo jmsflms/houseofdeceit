@@ -563,6 +563,18 @@ footer .producer-credits{margin-top:24px;font-size:13px;line-height:1.5;color:va
 }
 @media(prefers-reduced-motion:reduce){.hod-offers-panel,.hod-hero-offers.has-closed .hod-offers-tile{animation:none}.hod-offers-tile:hover{transform:rotate(5deg)}}
 </style>
+<style id="hod-offers-confirmation-style">
+.hod-offers-form[hidden],.hod-offers-result[hidden],.hod-offers-headline[hidden],.hod-offers-fallback[hidden],.hod-offers-feedback[hidden]{display:none!important}
+.hod-offers-submit:disabled{opacity:.65;cursor:wait}
+.hod-offers-feedback{margin:0;color:#fff;font:700 13px/1.4 Arial,sans-serif;overflow-wrap:anywhere}
+.hod-offers-fallback{border:1px solid #fff;border-radius:8px;background:transparent;color:white;padding:10px;font:700 13px Arial,sans-serif;cursor:pointer}
+.hod-offers-result{text-align:center;padding:12px 5px 7px;color:white}
+.hod-offers-result img{display:block;width:min(155px,75%);height:auto;margin:0 auto 15px}
+.hod-offers-result-title{display:block;color:#ffe600;font:400 29px/1.05 'Lilita One','Cooper Black',Georgia,serif;margin:0 0 10px}
+.hod-offers-result-copy{font:400 15px/1.45 Arial,sans-serif}
+.hod-offers-result a{display:block;color:#241331;background:#ffe600;border:2px solid #ffdf38;border-radius:9px;margin-top:16px;padding:10px;font:400 19px/1.1 'Lilita One',Georgia,serif;text-decoration:none}
+.hod-offers-result:focus{outline:none}
+</style>
 </head>
 <body>
 <header>
@@ -605,7 +617,15 @@ footer .producer-credits{margin-top:24px;font-size:13px;line-height:1.5;color:va
                 <input type="hidden" name="tags" value="10770598">
                 <div aria-hidden="true" style="position:absolute;left:-5000px;width:1px;overflow:hidden"><input type="text" name="b_99fc9ebb8f8951c6965122cd1_f532166b30" tabindex="-1" value="" autocomplete="off"></div>
                 <button class="hod-offers-submit" type="submit" name="subscribe" value="SIGN UP">COUNT ME IN</button>
+                <div class="hod-offers-feedback" role="status" aria-live="polite" hidden></div>
+                <button class="hod-offers-fallback" type="submit" hidden>Continue to Mailchimp</button>
               </form>
+              <div class="hod-offers-result" tabindex="-1" role="status" aria-live="polite" hidden>
+                <img src="/assets/logos/deceitful_eyes.webp" alt="House of Deceit">
+                <strong class="hod-offers-result-title"></strong>
+                <div class="hod-offers-result-copy"></div>
+                <a href="/Whitstable/">CHECK DATES</a>
+              </div>
             </div>
           </div>
         </div>
@@ -897,16 +917,79 @@ show(0);toggleLabel();schedule();
  const panel=document.getElementById('hod-offers-panel');
  const email=document.getElementById('hod-offers-email');
  const close=panel.querySelector('.hod-offers-close');
+ const headline=panel.querySelector('.hod-offers-headline');
+ const form=panel.querySelector('.hod-offers-form');
+ const submit=form.querySelector('.hod-offers-submit');
+ const fallback=form.querySelector('.hod-offers-fallback');
+ const feedback=form.querySelector('.hod-offers-feedback');
+ const result=panel.querySelector('.hod-offers-result');
+ const resultTitle=result.querySelector('.hod-offers-result-title');
+ const resultCopy=result.querySelector('.hod-offers-result-copy');
+ let busy=false,sequence=0;
  function setOpen(open){
   card.classList.toggle('has-closed',!open);
   row.classList.toggle('is-offers-open',open);
   toggle.setAttribute('aria-expanded',String(open));
   panel.hidden=!open;toggle.hidden=open;
-  if(open)email.focus({preventScroll:true});else toggle.focus({preventScroll:true});
+  if(open)(form.hidden?result:email).focus({preventScroll:true});else toggle.focus({preventScroll:true});
+ }
+ function showResult(title,message){
+  resultTitle.textContent=title;resultCopy.textContent=message;
+  headline.hidden=true;form.hidden=true;result.hidden=false;
+  panel.setAttribute('aria-labelledby','hod-offers-result-title');
+  if(!panel.hidden)result.focus({preventScroll:true});
+ }
+ function showFeedback(message,allowFallback=false){
+  feedback.textContent=message;feedback.hidden=false;fallback.hidden=!allowFallback;
  }
  toggle.addEventListener('click',()=>setOpen(true));
  close.addEventListener('click',()=>setOpen(false));
  card.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setOpen(false)}});
+ form.addEventListener('submit',event=>{
+  // Keep the original, tested Mailchimp POST available if inline confirmation is unavailable.
+  if(event.submitter===fallback)return;
+  event.preventDefault();
+  if(busy)return;
+  const endpoint=new URL(form.action);
+  endpoint.pathname=endpoint.pathname.replace(/\/post$/,'/post-json');
+  for(const [name,value] of new FormData(form))endpoint.searchParams.set(name,value);
+  endpoint.searchParams.set('subscribe','SIGN UP');
+  const callback='hodMailchimpReply_'+Date.now()+'_'+(++sequence);
+  endpoint.searchParams.set('c',callback);
+  const request=document.createElement('script');
+  request.src=endpoint.href;request.async=true;request.referrerPolicy='no-referrer';
+  busy=true;submit.disabled=true;submit.textContent='SIGNING UP…';
+  feedback.hidden=true;fallback.hidden=true;
+  let settled=false,timeout;
+  function finish(){
+   if(settled)return false;
+   settled=true;busy=false;clearTimeout(timeout);request.remove();
+   // A late response must not throw or overwrite a newer attempt.
+   window[callback]=()=>{};
+   setTimeout(()=>{try{delete window[callback]}catch{}},60000);
+   submit.disabled=false;submit.textContent='COUNT ME IN';
+   return true;
+  }
+  window[callback]=response=>{
+   if(!finish())return;
+   const message=new DOMParser().parseFromString(String(response?.msg||''),'text/html').body.textContent||'';
+   if(response?.result==='success'){
+    if(/check your (?:email|inbox)|confirm your (?:email|subscription)|almost finished|confirmation email/i.test(message)){
+     showResult('CHECK YOUR INBOX','Thanks! Please confirm your subscription using the email from Mailchimp.');
+    }else{
+     showResult('YOU’RE ON THE LIST','Thanks! We’ll be in touch with House of Deceit news, offers and invites.');
+    }
+   }else if(/already subscribed|already (?:a |on |in )?(?:list member|this list|our list|subscribed)/i.test(message)){
+    showResult('ALREADY ON THE LIST','Mailchimp already has this email address subscribed.');
+   }else{
+    showFeedback(message||'We couldn’t confirm your signup. Try again or continue to Mailchimp.',true);
+   }
+  };
+  request.onerror=()=>{if(finish())showFeedback('We couldn’t confirm your signup here. Try again or continue to Mailchimp.',true)};
+  timeout=setTimeout(()=>{if(finish())showFeedback('Mailchimp is taking a little longer. Try again or continue to Mailchimp.',true)},12000);
+  document.head.appendChild(request);
+ });
+ resultTitle.id='hod-offers-result-title';
 })();
 </script>
 </body>
