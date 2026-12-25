@@ -63,7 +63,61 @@ button.cta:not(:disabled){cursor:pointer}button.cta:disabled{opacity:.55;cursor:
 #mailing-list #mce-success-response{color:#fff}
 @media(max-width:420px){#mailing-list .hod-signup-panel{border-width:3px;padding:14px}#mailing-list .hod-signup-fields{flex-direction:column;align-items:stretch}#mailing-list input[type=submit]{width:100%}}
 </style>
-<script src="/meta-tracking.js?v=20261222-live" defer></script></head><body><header><a href="/"><img src="/assets/logos/deceitful_eyes.webp" alt="House of Deceit"></a></header><main><div class="text-box intro-box"><h1>Whitstable</h1><p class="intro">Coastal town by the sea is one of the easiest, most rewarding escapes from London; an excellent backdrop for a memorable trip murdering your friends &amp; making memories.</p><p class="from-price"><strong>FROM £96.75pp</strong><br>Further discounts for media partnerships and students — enquire.</p><p><a class="about-house-link" href="#about-house">ABOUT THE HOUSE</a></p></div><div class="text-box compact book-title"><h2>Book now</h2><div class="book-arrows" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="categories"><button data-day="5" aria-pressed="true"><span class="category-kicker">CLICK TO SEE:</span><span class="category-title">WEEKENDS</span><small>Friday night arrival after work, leisurely Sunday departure.</small></button><button data-day="0" aria-pressed="false"><span class="category-kicker">CLICK TO SEE:</span><span class="category-title">SUN–TUES AM</span><small>Sunday afternoon arrival, leisurely Tuesday check-out (or get back to the office).</small></button><button data-day="3" aria-pressed="false"><span class="category-kicker">CLICK TO SEE:</span><span class="category-title">WEDS–FRI AM</span><small>Ideal for corporates or those with weekend plans.</small></button></div><div class="text-box compact date-guidance"><p class="dates-instruction">CLICK THE BUTTONS TO SEE ALL DATES.</p><div class="booking-terms"><p>Min 10 people. Under 12s free.</p><p>Pay deposit to hold date; full balance due 14 days before arrival.</p><p><a href="/terms.html">Booking terms</a></p></div></div><section id="booking-result" class="text-box compact" role="status" hidden></section><p id="status" role="status">Loading available dates…</p><div id="dates"></div><div class="text-box compact other-dates"><p><a href="mailto:house@houseofdeceit.com">ANY OTHER DATES? EMAIL US.</a></p></div><section class="text-box sold-box"><h2>Sold out</h2><div class="sold-track" id="sold"></div><div class="arrows"><button id="prev" aria-label="Previous sold out weekends">←</button><button id="next" aria-label="Next sold out weekends">→</button></div></section><section id="about-house" class="text-box"><h2>About the House</h2><p>A large private house near the sea, around 15 minutes’ walk from Whitstable station, with street parking nearby.</p><p>Five en-suite bedrooms, each with a double and a single bed, sleep up to 15 guests. <a href="https://doctors-orders.co.uk/#bedrooms" target="_blank" rel="noopener">View the bedrooms.</a></p><p>Arrival pizzas are included. The house is self-catered, with a large kitchen and two full-size fridges. It also has a hot tub.</p></section>
+<script src="/meta-tracking.js?v=20261222-live" defer></script><style id="hod-location-house-style">
+.location-house .house-address{margin:12px 0;font-size:clamp(17px,2.5vw,20px)}
+.location-house h3{color:#fff;font:400 clamp(23px,4vw,29px)/1.12 'Lilita One',Georgia,serif;margin:22px 0 8px}
+.location-house h3+p{margin-top:0}
+.location-house .house-photo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 22px}
+.location-house .house-photo-tile{position:relative;display:block;flex:0 0 calc((100% - 20px)/3);min-width:0;aspect-ratio:4/3;overflow:hidden;border:3px solid white;border-radius:11px;background:#1b1b1b;color:#fff;text-decoration:none}
+.location-house .house-photo-tile img{width:100%;height:100%;display:block;object-fit:cover}
+.location-house .house-photo-label{position:absolute;inset:auto 0 0;padding:17px 4px 8px;background:linear-gradient(transparent,#000d);font:400 clamp(14px,2.2vw,20px)/1 'Lilita One',Georgia,serif;color:white;text-align:center;text-shadow:0 1px 4px #000;pointer-events:none}
+.location-house .house-photo-tile:focus-visible,.location-house .house-exterior-photo:focus-visible{outline:3px solid #ffe600;outline-offset:3px}
+.location-house .house-exterior-photo{display:block;margin:22px 0 14px;border:3px solid white;border-radius:12px;overflow:hidden;background:#1b1b1b;color:white}
+.location-house .house-exterior-photo img{display:block;width:100%;height:auto}
+.location-house .house-photo-viewer{width:min(94vw,1050px);max-width:94vw;max-height:92vh;max-height:92dvh;padding:9px;border:3px solid white;border-radius:13px;background:#080808;color:white;overflow:auto;box-shadow:0 10px 40px #000b}
+.location-house .house-photo-viewer::backdrop{background:#000d;backdrop-filter:blur(4px)}
+.location-house .house-photo-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 7px;text-align:left}
+.location-house .house-photo-viewer-title{font:700 16px/1.25 Arial,sans-serif}
+.location-house .house-photo-close{flex:none;cursor:pointer;border:2px solid white;border-radius:50%;background:#222;color:white;width:39px;height:39px;font:400 27px/1 Arial,sans-serif;display:grid;place-items:center;padding:0}
+.location-house .house-photo-large{display:block;max-width:100%;width:auto;height:auto;max-height:calc(86vh - 45px);max-height:calc(86dvh - 45px);object-fit:contain;margin:0 auto;border-radius:5px}
+@media(max-width:520px){
+.location-house .house-photo-grid{gap:8px}
+.location-house .house-photo-tile{flex-basis:calc((100% - 8px)/2);border-width:2px;border-radius:8px}
+.location-house .house-exterior-photo{border-width:2px}
+}
+</style>
+</head><body><header><a href="/"><img src="/assets/logos/deceitful_eyes.webp" alt="House of Deceit"></a></header><main><div class="text-box intro-box"><h1>Whitstable</h1><p class="intro">Coastal town by the sea is one of the easiest, most rewarding escapes from London; an excellent backdrop for a memorable trip murdering your friends &amp; making memories.</p><p class="from-price"><strong>FROM £96.75pp</strong><br>Further discounts for media partnerships and students — enquire.</p><p><a class="about-house-link" href="#about-house">ABOUT THE HOUSE</a></p></div><div class="text-box compact book-title"><h2>Book now</h2><div class="book-arrows" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="categories"><button data-day="5" aria-pressed="true"><span class="category-kicker">CLICK TO SEE:</span><span class="category-title">WEEKENDS</span><small>Friday night arrival after work, leisurely Sunday departure.</small></button><button data-day="0" aria-pressed="false"><span class="category-kicker">CLICK TO SEE:</span><span class="category-title">SUN–TUES AM</span><small>Sunday afternoon arrival, leisurely Tuesday check-out (or get back to the office).</small></button><button data-day="3" aria-pressed="false"><span class="category-kicker">CLICK TO SEE:</span><span class="category-title">WEDS–FRI AM</span><small>Ideal for corporates or those with weekend plans.</small></button></div><div class="text-box compact date-guidance"><p class="dates-instruction">CLICK THE BUTTONS TO SEE ALL DATES.</p><div class="booking-terms"><p>Min 10 people. Under 12s free.</p><p>Pay deposit to hold date; full balance due 14 days before arrival.</p><p><a href="/terms.html">Booking terms</a></p></div></div><section id="booking-result" class="text-box compact" role="status" hidden></section><p id="status" role="status">Loading available dates…</p><div id="dates"></div><div class="text-box compact other-dates"><p><a href="mailto:house@houseofdeceit.com">ANY OTHER DATES? EMAIL US.</a></p></div><section class="text-box sold-box"><h2>Sold out</h2><div class="sold-track" id="sold"></div><div class="arrows"><button id="prev" aria-label="Previous sold out weekends">←</button><button id="next" aria-label="Next sold out weekends">→</button></div></section><section id="about-house" class="text-box location-house" aria-labelledby="about-house-title">
+  <h2 id="about-house-title">About the House</h2>
+  <p class="house-address"><strong>The Old Doctor’s Manor House<br>59 Northwood Road, Whitstable, CT5 2HA</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=59%20Northwood%20Road%2C%20Whitstable%2C%20CT5%202HA" target="_blank" rel="noopener">Google Maps</a></p>
+  <p>Escape London for the seaside in around 75 minutes by train from St Pancras International, or around 80 minutes from Victoria. The house is a 10–15 minute walk uphill from Whitstable station, with free street parking nearby. The harbour, beach, restaurants and independent shops are all a short walk away.</p>
+
+  <h3>En-suite bedrooms</h3>
+  <p>Five comfortable bedrooms, each with its own bathroom, a large bed (double, king or super king) and a single bed. Each room comfortably sleeps three, giving you beds for 15 guests. Additional camp beds can be used in the bedrooms to sleep more.</p>
+  <div class="house-photo-grid" aria-label="En-suite bedrooms">
+    <a class="house-photo-tile" href="https://doctors-orders.co.uk/assets/bedroom%201%20wb.jpeg" data-house-photo="Bedroom 1" aria-label="Enlarge Bedroom 1"><img src="https://doctors-orders.co.uk/assets/bedroom%201%20wb.jpeg" alt="Bedroom 1" loading="lazy" decoding="async"><span class="house-photo-label" aria-hidden="true">BEDROOM 1</span></a>
+    <a class="house-photo-tile" href="https://doctors-orders.co.uk/assets/bedroom%202%20wb.jpeg" data-house-photo="Bedroom 2" aria-label="Enlarge Bedroom 2"><img src="https://doctors-orders.co.uk/assets/bedroom%202%20wb.jpeg" alt="Bedroom 2" loading="lazy" decoding="async"><span class="house-photo-label" aria-hidden="true">BEDROOM 2</span></a>
+    <a class="house-photo-tile" href="https://doctors-orders.co.uk/assets/bedroom%203%20wb.jpg" data-house-photo="Bedroom 3" aria-label="Enlarge Bedroom 3"><img src="https://doctors-orders.co.uk/assets/bedroom%203%20wb.jpg" alt="Bedroom 3" loading="lazy" decoding="async"><span class="house-photo-label" aria-hidden="true">BEDROOM 3</span></a>
+    <a class="house-photo-tile" href="https://doctors-orders.co.uk/assets/bedroom%204.jpeg" data-house-photo="Bedroom 4" aria-label="Enlarge Bedroom 4"><img src="https://doctors-orders.co.uk/assets/bedroom%204.jpeg" alt="Bedroom 4" loading="lazy" decoding="async"><span class="house-photo-label" aria-hidden="true">BEDROOM 4</span></a>
+    <a class="house-photo-tile" href="https://doctors-orders.co.uk/assets/bedroom%205%20wb.jpeg" data-house-photo="Bedroom 5" aria-label="Enlarge Bedroom 5"><img src="https://doctors-orders.co.uk/assets/bedroom%205%20wb.jpeg" alt="Bedroom 5" loading="lazy" decoding="async"><span class="house-photo-label" aria-hidden="true">BEDROOM 5</span></a>
+  </div>
+
+  <h3>Additional sleeping</h3>
+  <p>The cinema room, games room and tea room have sofa beds, providing three more private spaces to sleep (not en-suite).</p>
+  <div class="house-photo-grid" aria-label="Additional sleeping rooms">
+    <a class="house-photo-tile" href="https://doctors-orders.co.uk/assets/cinema%20room%201.jpg" data-house-photo="Room 1 — Cinema room" aria-label="Enlarge Room 1 — Cinema room"><img src="https://doctors-orders.co.uk/assets/cinema%20room%201.jpg" alt="Room 1 — Cinema room" loading="lazy" decoding="async"><span class="house-photo-label" aria-hidden="true">ROOM 1</span></a>
+    <a class="house-photo-tile" href="https://doctors-orders.co.uk/assets/games%20room%202%20wb.jpeg" data-house-photo="Room 2 — Games room" aria-label="Enlarge Room 2 — Games room"><img src="https://doctors-orders.co.uk/assets/games%20room%202%20wb.jpeg" alt="Room 2 — Games room" loading="lazy" decoding="async"><span class="house-photo-label" aria-hidden="true">ROOM 2</span></a>
+    <a class="house-photo-tile" href="https://doctors-orders.co.uk/assets/tea%20room.jpg" data-house-photo="Room 3 — Tea room" aria-label="Enlarge Room 3 — Tea room"><img src="https://doctors-orders.co.uk/assets/tea%20room.jpg" alt="Room 3 — Tea room" loading="lazy" decoding="async"><span class="house-photo-label" aria-hidden="true">ROOM 3</span></a>
+  </div>
+
+  <a class="house-exterior-photo" href="https://doctors-orders.co.uk/assets/whitstable-holiday-home.jpg" data-house-photo="The Old Doctor’s Manor House" aria-label="Enlarge photo of The Old Doctor’s Manor House"><img src="https://doctors-orders.co.uk/assets/whitstable-holiday-home.jpg" alt="The Old Doctor’s Manor House in Whitstable" loading="lazy" decoding="async"></a>
+  <p>You have the whole house to yourselves, including a garden hot tub, cinema room, games room and large dining room. Arrival pizzas are included. The house is self-catered, with a well-equipped kitchen and two full-size fridges.</p>
+  <p><a href="https://doctors-orders.co.uk/" target="_blank" rel="noopener">More about the house at Doctor’s Orders</a></p>
+
+  <dialog class="house-photo-viewer" aria-labelledby="house-photo-title">
+    <div class="house-photo-viewer-header"><span id="house-photo-title" class="house-photo-viewer-title"></span><button type="button" class="house-photo-close" aria-label="Close photo">×</button></div>
+    <img class="house-photo-large" alt="">
+  </dialog>
+</section>
 <section id="mailing-list" aria-labelledby="hod-signup-title">
   <div class="hod-signup-panel" id="mc_embed_shell">
     <div id="mc_embed_signup">
@@ -117,4 +171,24 @@ if(bookingToken||cancelToken)history.replaceState(null,'',location.pathname);
 async function showBookingResult(){const token=bookingToken||cancelToken;if(!token)return;const box=$('booking-result');box.hidden=false;box.textContent=bookingToken?'Checking your payment…':'Cancelling checkout…';
 try{if(cancelToken)await bookingApi('cancel',{token});for(let i=0;i<20;i++){const r=await bookingApi('status',{token});if(['deposit_paid','balance_paid'].includes(r.status)){box.textContent='Booking confirmed: '+dateText(r.date)+'. Deposit received.';getDates().then(v=>{data=v;render()}).catch(()=>{});return}if(['expired','failed','cancelled'].includes(r.status)){box.textContent='Checkout cancelled. No payment received.';getDates().then(v=>{data=v;render()}).catch(()=>{});return}box.textContent=cancelToken?'Checkout closed. Your date will be released once Stripe confirms cancellation.':'Payment is being confirmed. Your date is being held.';if(cancelToken||i===19)return;await new Promise(resolve=>setTimeout(resolve,3000))}}catch{box.textContent='We could not confirm the booking status. Please contact house@houseofdeceit.com before making another payment.'}}
 showBookingResult();
-</script></body></html>
+</script><script id="hod-location-house-script">
+(()=>{'use strict';
+ document.querySelectorAll('.location-house').forEach(house=>{
+  const dialog=house.querySelector('.house-photo-viewer');
+  if(!dialog||typeof dialog.showModal!=='function')return;
+  const image=dialog.querySelector('.house-photo-large'),title=dialog.querySelector('.house-photo-viewer-title'),close=dialog.querySelector('.house-photo-close');
+  let trigger=null;
+  house.querySelectorAll('[data-house-photo]').forEach(link=>link.addEventListener('click',event=>{
+   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   trigger=link;
+   image.src=link.href;image.alt=link.dataset.housePhoto;title.textContent=link.dataset.housePhoto;
+   dialog.showModal();close.focus();
+  }));
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()}});
+  dialog.addEventListener('close',()=>{if(trigger)trigger.focus();trigger=null;image.removeAttribute('src')});
+ });
+})();
+</script>
+</body></html>
