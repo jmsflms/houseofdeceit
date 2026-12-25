@@ -41,6 +41,12 @@ async function patch(id:string, fields:Record<string,unknown>, statuses?:string[
 const isOwn=(o:any)=>o.metadata?.system===marker && uuid.test(o.metadata?.booking_id || "");
 const formatDate=(d:string)=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/London"});
 const idOf=(v:any):string|null=>typeof v==="string"?v:v?.id||null;
+function depositReceiptDescription(date:string) {
+  const due=new Date(date+"T12:00:00Z");
+  due.setUTCDate(due.getUTCDate()-14);
+  const dueText=due.getTime()<=Date.now()?"immediately":"by "+formatDate(due.toISOString().slice(0,10));
+  return "DEPOSIT PAID, DATE CONFIRMED! You have paid the deposit and confirmed your booking at House of Deceit, Whitstable, for "+formatDate(date)+". This is your receipt. Time to collect your friends’ payments! Make sure the full remaining balance is paid "+dueText+". Your balance invoice will follow by email. We are really looking forward to welcoming you at the house!";
+}
 
 async function issueBalance(r:any) {
   if(!stripe || !r.stripe_customer_id) throw new Error("missing_customer");
@@ -198,7 +204,7 @@ Deno.serve(async(req)=>{
       mode:"payment",line_items:[{price:prices[r.unit_pence],quantity:1}],
       customer_creation:"always",client_reference_id:r.id,
       metadata:{system:marker,booking_id:r.id,start_date:r.start_date},
-      payment_intent_data:{description:"House of Deceit – Whitstable – "+formatDate(r.start_date)+" – booking deposit. Thank you!",metadata:{system:marker,booking_id:r.id,start_date:r.start_date}},
+      payment_intent_data:{description:depositReceiptDescription(r.start_date),metadata:{system:marker,booking_id:r.id,start_date:r.start_date}},
       automatic_tax:{enabled:false},adaptive_pricing:{enabled:false},
       integration_identifier:"hod-whitstable-qzmxkptv",
       expires_at:Math.floor(Date.parse(r.checkout_expires_at)/1000),
