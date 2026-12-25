@@ -61,7 +61,7 @@ async function issueBalance(r:any) {
         customer:r.stripe_customer_id,currency:"gbp",collection_method:"send_invoice",
         ...(due>Math.floor(Date.now()/1000)?{due_date:due}:{days_until_due:0}),
         auto_advance:false,automatic_tax:{enabled:false},pending_invoice_items_behavior:"exclude",
-        description:"House of Deceit – Whitstable booking confirmed for "+formatDate(r.start_date)+". "+r.paying_guests+" paying guests; "+r.children+" under 12s. Deposit received.",
+        description:"Thank you! We’ve received your deposit. Your date of "+formatDate(r.start_date)+" is CONFIRMED! We look forward to welcoming you to the House of Deceit in Whitstable.\n\n"+r.paying_guests+" paying guests; "+r.children+" under 12s.",
         metadata
       },{idempotencyKey:"hod-invoice-"+r.id});
     }
@@ -198,7 +198,7 @@ Deno.serve(async(req)=>{
       mode:"payment",line_items:[{price:prices[r.unit_pence],quantity:1}],
       customer_creation:"always",client_reference_id:r.id,
       metadata:{system:marker,booking_id:r.id,start_date:r.start_date},
-      payment_intent_data:{description:"House of Deceit – Whitstable – "+formatDate(r.start_date)+" – booking deposit",metadata:{system:marker,booking_id:r.id,start_date:r.start_date}},
+      payment_intent_data:{description:"House of Deceit – Whitstable – "+formatDate(r.start_date)+" – booking deposit. Thank you!",metadata:{system:marker,booking_id:r.id,start_date:r.start_date}},
       automatic_tax:{enabled:false},adaptive_pricing:{enabled:false},
       integration_identifier:"hod-whitstable-qzmxkptv",
       expires_at:Math.floor(Date.parse(r.checkout_expires_at)/1000),
