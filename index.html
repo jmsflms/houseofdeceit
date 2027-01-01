@@ -515,11 +515,21 @@ footer .producer-credits{margin-top:24px;font-size:13px;line-height:1.5;color:va
 }
 #sound-button{font-size:.8rem;font-weight:500;line-height:1.2;padding:8px 13px;border-width:1px;min-height:36px}
 @media(max-width:760px){#sound-button{font-size:.72rem;padding:7px 11px;min-height:34px}}
-#experience .schedule{width:min(100%,400px);margin-inline:auto;gap:9px}
-#experience .schedule-row{grid-template-columns:92px minmax(0,1fr)}
-#experience .schedule-flip{max-width:296px}
-#experience .schedule-face{border:2px solid var(--gold);box-shadow:0 3px 0 #80101a,0 6px 12px #0008}
-@media(max-width:520px){#experience .schedule-row{grid-template-columns:76px minmax(0,1fr);gap:8px}#experience .schedule-face{padding-inline:7px}}
+/* Use the same three stay colours as the Whitstable booking page. */
+#experience .schedule{width:min(100%,400px);margin-inline:auto;gap:15px}
+#experience .schedule-row{grid-template-columns:92px minmax(0,1fr);--schedule-colour:#D32635;--schedule-shadow:#83111c;--schedule-tilt:-1.6deg}
+#experience .schedule-row:nth-child(3n+2){--schedule-colour:#2356C4;--schedule-shadow:#142f78}
+#experience .schedule-row:nth-child(3n){--schedule-colour:#7925AD;--schedule-shadow:#481368}
+#experience .schedule-row:nth-child(7n+2){--schedule-tilt:1.9deg}
+#experience .schedule-row:nth-child(7n+3){--schedule-tilt:-.9deg}
+#experience .schedule-row:nth-child(7n+4){--schedule-tilt:1.1deg}
+#experience .schedule-row:nth-child(7n+5){--schedule-tilt:-2.1deg}
+#experience .schedule-row:nth-child(7n+6){--schedule-tilt:.7deg}
+#experience .schedule-row:nth-child(7n){--schedule-tilt:-1.2deg}
+#experience .schedule-flip{max-width:296px;transform:rotate(var(--schedule-tilt))}
+#experience .schedule-flip[aria-expanded="true"]{transform:none}
+#experience .schedule-face{background:var(--schedule-colour);border:2px solid var(--gold);box-shadow:0 4px 0 var(--schedule-shadow),0 10px 16px #0009}
+@media(max-width:520px){#experience .schedule-row{grid-template-columns:76px minmax(0,1fr);gap:8px}#experience .schedule-face{padding-inline:7px}#experience .schedule-flip{transform:rotate(calc(var(--schedule-tilt) * .75))}}
 .hero-enquiry{display:flex;align-items:center;justify-content:center;gap:14px;width:min(100% - 32px,620px);margin:18px auto 0;text-align:left}
 .hero-enquire-button{flex:0 0 90px;width:90px;aspect-ratio:1;display:grid;place-items:center;min-width:0;background:#168143;border:4px solid white;border-radius:15px;box-shadow:0 4px 0 #075325;color:white;text-decoration:none;font:400 20px/1 'Lilita One',Georgia,serif}
 .hero-enquiry-copy{min-width:0;max-width:360px;flex:0 1 auto}
@@ -638,7 +648,7 @@ footer .producer-credits{margin-top:24px;font-size:13px;line-height:1.5;color:va
           </div>
         </div>
         <div class="triple-carousel photo-carousel" aria-label="Photos and guest reviews"><div class="triple-track"><img src="assets/event-photos/event40.png" alt="House of Deceit weekend"><img src="assets/event-photos/event58.png" alt="House of Deceit weekend"><img src="assets/event-photos/event60.png" alt="House of Deceit weekend"></div><button type="button" class="triple-prev" aria-label="Previous three">‹</button><button type="button" class="triple-next" aria-label="Next three">›</button></div><div class="triple-carousel booking-carousel" aria-label="Book a location"><div class="triple-track"><a href="/Whitstable/">Book<br>Whitstable<small>1hr from London</small></a><span aria-disabled="true">Book<br>Bristol<small>(coming soon)</small></span><span aria-disabled="true">Book<br>New York<small>(coming soon)</small></span></div><button type="button" class="triple-prev" aria-label="Previous three">‹</button><button type="button" class="triple-next" aria-label="Next three">›</button></div>
-        <div class="review-action"><a class="button" href="https://share.google/vQ7LqozxHBS2ZND36" target="_blank" rel="noopener">READ GOOGLE REVIEWS</a><a class="button" href="https://g.page/r/CffffzAmKCXsEAI/review" target="_blank" rel="noopener">LEAVE A GOOGLE REVIEW</a></div>
+        <div class="review-action"><a class="button" href="https://share.google/vQ7LqozxHBS2ZND36" target="_blank" rel="noopener">READ GOOGLE REVIEWS</a><a class="button" href="/Whitstable/#about-house">SLEEPING ARRANGEMENTS</a></div>
         <div class="hero-enquiry"><a class="hero-enquire-button" href="https://wa.me/17259105068?text=Hi!%20I'd%20like%20to%20enquire%20about%20House%20of%20Deceit." target="_blank" rel="noopener" aria-label="Enquire via WhatsApp">Enquire</a><div class="hero-enquiry-copy"><p>Questions, partnerships and other queries? WhatsApp or <a href="mailto:house@houseofdeceit.com">email us!</a></p><a class="hero-enquiry-email" href="mailto:house@houseofdeceit.com">house@houseofdeceit.com</a></div></div>
       </div>
     </div>
